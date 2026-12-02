@@ -56,6 +56,9 @@ a{color:var(--slate)}
 .logo{display:block;background:currentColor;-webkit-mask:url(trojhouse-logo.png) center/contain no-repeat;mask:url(trojhouse-logo.png) center/contain no-repeat;aspect-ratio:375/330}
 .hero .logo{position:absolute;top:clamp(20px,4vw,44px);right:max(5vw,16px);width:clamp(76px,10vw,120px);color:#fff;opacity:.92}
 .venue{display:flex;gap:18px;align-items:center;margin-bottom:12px}
+.venuephoto{margin:0;align-self:start}
+.venuephoto img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px -18px rgba(29,100,123,.55);border:6px solid var(--field)}
+.venuephoto figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .venue .logo{width:96px;color:var(--brown);flex:none}
 .palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .palette span{display:block;border-radius:10px;padding:26px 8px 6px;font-size:13px;color:#fff;font-weight:700}
@@ -106,7 +109,7 @@ nav .rs{color:var(--rowan);font-weight:700}
 .sched span{color:var(--soft);font-size:15px}
 .route{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:18px}
 .route svg{width:100%;height:auto;display:block}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px;margin-top:20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:18px;margin-top:20px}
 .facts div{border-top:4px solid var(--slate);padding-top:10px}
 .facts div:nth-child(2){border-color:var(--mandarin)}
 .facts div:nth-child(3){border-color:var(--rowan)}
@@ -303,12 +306,13 @@ footer .logo{width:130px;color:#f4f0ec}
 <div class="venue"><span class="logo" role="img" aria-label="Logo Trojhouse"></span><h2 style="margin:0">Místo</h2></div>
 <p><b>Trojhouse, Trojanovice</b><br>Beskydy, kousek od Frenštátu pod Radhoštěm.</p>
 <p><a class="btn" href="https://mapy.cz/zakladni?q=Trojhouse%20Trojanovice">Navigovat (Mapy.cz)</a>&nbsp; <a href="https://www.google.com/maps/search/?api=1&query=Trojhouse%20Trojanovice">Google Maps</a></p>
-</div>
 <div class="facts">
 <div><b>Autem</b><p>Přes Frenštát pod Radhoštěm směr Trojanovice.</p></div>
 <div><b>Parkování</b><p>U místa. Podrobnosti doplníme.</p></div>
 <div><b>Vlakem</b><p>Do Frenštátu pod Radhoštěm, odtud vás svezeme. Napište to ve formuláři.</p></div>
 </div>
+</div>
+<figure class="venuephoto"><img src="trojhouse.jpg" width="1600" height="1200" loading="lazy" alt="Trojhouse za soumraku: zahrada s bílým stanem, světýlky a prostřenými stoly vedle bílého domu, v pozadí Beskydy"><figcaption>Trojhouse za soumraku.</figcaption></figure>
 </div></section>
 
 <section class="band t-mari" id="ubytovani"><div class="wrap two">
