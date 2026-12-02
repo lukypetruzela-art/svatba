@@ -247,8 +247,8 @@ footer .logo{width:130px;color:#f4f0ec}
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d647b"/><stop offset=".5" stop-color="#8d86c4"/><stop offset=".8" stop-color="#e9a07a"/><stop offset="1" stop-color="#f1be3d"/></linearGradient>
 <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b86c9"/><stop offset="1" stop-color="#b59cde"/></linearGradient>
 <radialGradient id="mir" cx=".35" cy=".35"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9c3dd"/><stop offset="1" stop-color="#6c6890"/></radialGradient>
-<g id="faceT"><path d="M-25 2 C-27 -26 27 -26 25 2 L27 30 L-27 30Z" fill="#5a3420"/><circle r="19" fill="#f3c9a5"/><path d="M-19 -4 C-18 -22 18 -22 19 -4 C10 -14 -4 -16 -19 -4Z" fill="#5a3420"/><circle cx="-7" cy="0" r="2.4" fill="#2b211a"/><circle cx="7" cy="0" r="2.4" fill="#2b211a"/><circle cx="-12" cy="7" r="3.5" fill="#cd286e" opacity=".35"/><circle cx="12" cy="7" r="3.5" fill="#cd286e" opacity=".35"/><path d="M-6 8 Q0 14 6 8" stroke="#2b211a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="15" cy="-15" r="5" fill="#f1be3d"/><circle cx="15" cy="-15" r="2" fill="#f4772b"/></g>
-<g id="faceL"><circle r="19" fill="#eec09a"/><path d="M-20 -2 C-22 -24 22 -26 20 -2 C14 -12 -2 -14 -20 -2Z" fill="#4a3424"/><circle cx="-7" cy="0" r="2.4" fill="#2b211a"/><circle cx="7" cy="0" r="2.4" fill="#2b211a"/><path d="M-7 8 Q0 15 7 8" stroke="#2b211a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-6 22 l6 -4 6 4 -6 4z M-6 22 l-6 -4 0 8z M6 22 l6 -4 0 8z" fill="#cd286e"/></g>
+<g id="faceT"><circle r="26" fill="#fff"/><image href="tereza.png" x="-24" y="-24" width="48" height="48"/></g>
+<g id="faceL"><circle r="26" fill="#fff"/><image href="lukas.png" x="-24" y="-24" width="48" height="48"/></g>
 <g id="tree"><path d="M0 0 L-9 22 L-4 22 L-12 40 L-5 40 L-14 60 L14 60 L5 40 L12 40 L4 22 L9 22Z"/></g>
 </defs>
 <rect width="1600" height="900" fill="url(#sky)"/>
@@ -432,8 +432,8 @@ const forest=document.getElementById('forest');
 let h='';
 for(let i=0;i<70;i++){const x=r()*1600,y=720+r()*70,k=.8+r()*1.1;if(x>960&&x<1150)continue;h+=`<use href="#tree" transform="translate(${x.toFixed(0)} ${(y-60*k).toFixed(0)}) scale(${k.toFixed(2)})"/>`}
 forest.innerHTML=h;
-/* Vykukování zpoza stromů. Kreslené obličeje (#faceT, #faceL) jde nahradit fotkami. */
-{const peek=document.getElementById('peek');const SP=[[300,720,3],[600,715,3],[850,705,3],[1300,715,3],[700,540,2.4],[900,530,2.4]];
+/* Vykukování zpoza stromů: fotky tereza.png a lukas.png */
+{const peek=document.getElementById('peek');const SP=[[300,720,3.4],[600,715,3.4],[850,705,3.4],[1300,715,3.4],[700,540,2.8],[900,530,2.8]];
 peek.innerHTML=SP.map(([x,y,k],i)=>`<g transform="translate(${x} ${y})"><g class="pk" id="pk${i}"><use href="#faceT" transform="translate(0 ${(-18.4*k).toFixed(1)}) scale(${(k/2.2).toFixed(2)})"/></g><use href="#tree" transform="translate(0 ${-60*k}) scale(${k})" fill="${i>3?'#5d5590':'#123f4e'}"/></g>`).join('');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let last=-1,who=0;
 const go=()=>{const W=document.querySelector('.hero').clientWidth;const vis=W<700?[4,5]:[1,2,3,5];let i;do{i=vis[Math.floor(Math.random()*vis.length)]}while(i===last&&vis.length>1);last=i;
