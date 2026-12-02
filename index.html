@@ -31,7 +31,7 @@ a{color:var(--slate)}
 .tint{background:var(--slate2)}
 .ask{display:flex;align-items:center;gap:10px;background:rgba(20,62,76,.82);border-radius:999px;padding:6px 6px 6px 18px}
 .ask b{font:600 24px/1 "Cormorant Garamond",serif}
-#yesb{transition:transform .25s}
+#yesb{transition:scale .25s}
 .nob{background:#fff;color:var(--brown);touch-action:none;transition:left .35s cubic-bezier(.3,1.5,.5,1),top .35s cubic-bezier(.3,1.5,.5,1),transform .3s}
 .nob.away{position:absolute;z-index:8;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .fun{position:absolute;z-index:9;background:#fff;color:var(--brown);font-weight:700;font-size:14px;border-radius:10px;padding:6px 10px;pointer-events:none;animation:pop 1.6s forwards}
@@ -177,11 +177,58 @@ fieldset{border:0;margin:0;padding:0}
 .lst li{margin:4px 0}
 .lst small{color:var(--soft)}
 @media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}.qrbox{grid-template-columns:minmax(0,1fr)}}
+.stripe{height:12px;background:repeating-linear-gradient(90deg,var(--petrol) 0 60px,var(--fuchsia) 60px 120px,var(--mandarin) 120px 180px,var(--marigold) 180px 240px,var(--olive) 240px 300px,var(--lilac) 300px 360px)}
+h2::after{content:"";display:block;width:84px;height:10px;margin-top:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='10'%3E%3Cpath d='M2 5 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0' fill='none' stroke='%23cd286e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left/84px 10px no-repeat}
+.venue h2::after,footer h2::after{display:none}
+.burst{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:7;animation:burst .85s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.palette span{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.palette span:hover{transform:translateY(-5px) rotate(-3deg)}
+.btn{transition:transform .2s cubic-bezier(.3,1.6,.5,1),filter .2s}
+.btn:hover{transform:translateY(-2px)}
+nav a{background:linear-gradient(var(--rowan),var(--rowan)) left bottom/0 2px no-repeat;transition:background-size .25s}
+nav a:hover{background-size:100% 2px}
+.chk input:checked,.seg input:checked{animation:popc .3s}
+@keyframes popc{50%{transform:scale(1.35)}}
+.seatcard{animation:rise .4s both}
+@media(prefers-reduced-motion:no-preference){
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .6s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scale(1,1)}50%{transform:scale(.85,1.15) skewX(4deg)}100%{transform:scale(1.05,.9) skewX(-3deg)}}
+.swing{animation:swing 3.2s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.glint{transform-box:fill-box;transform-origin:center;animation:glint 2.4s ease-in-out infinite}
+@keyframes glint{0%,60%,100%{opacity:0;transform:scale(.3)}75%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+.petal{transform-box:fill-box;transform-origin:center;animation:petal 16s linear infinite}
+@keyframes petal{from{transform:translate(0,0) rotate(0)}to{transform:translate(-1780px,260px) rotate(900deg)}}
+.hero h1,.hero .lead,.hero .low>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .lead{animation-delay:.25s}
+.hero .low>*:nth-child(1){animation-delay:.4s}
+.hero .low>*:nth-child(2){animation-delay:.55s}
+.hero .low>*:nth-child(3){animation-delay:.7s}
+.hero h1 span{display:block;animation:heart 2.4s ease-in-out infinite}
+@keyframes heart{0%,100%{transform:scale(1)}10%{transform:scale(1.25)}20%{transform:scale(1)}30%{transform:scale(1.15)}}
+.hero h1 span{transform-origin:12px 60%}
+#yesb{animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(1)}}
+.cd div:last-child b{animation:tickb .35s ease-out}
+@keyframes tickb{from{transform:translateY(-6px);opacity:.3}}
+.stripe{animation:ribbon 12s linear infinite}
+@keyframes ribbon{to{background-position:360px 0}}
+@supports (animation-timeline:view()){
+.band>.wrap{animation:rise2 linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+h2::after{animation:wave linear both;animation-timeline:view();animation-range:entry 10% entry 45%}
+}
+}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+@keyframes rise2{from{transform:translateY(36px) scale(.985)}}
+@keyframes wave{from{background-size:0 10px}}
 footer{background:var(--brown);color:#f4f0ec;text-align:left}
 footer a{color:#f7d27a}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
 footer .logo{width:130px;color:#f4f0ec}
-.stripe{height:10px;background:linear-gradient(90deg,var(--petrol) 0 16.66%,var(--fuchsia) 0 33.33%,var(--mandarin) 0 50%,var(--marigold) 0 66.66%,var(--olive) 0 83.33%,var(--lilac) 0)}
+.stripe-old{height:10px;background:linear-gradient(90deg,var(--petrol) 0 16.66%,var(--fuchsia) 0 33.33%,var(--mandarin) 0 50%,var(--marigold) 0 66.66%,var(--olive) 0 83.33%,var(--lilac) 0)}
 @media(max-width:760px){.two,.trio{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.cd div{min-width:0;flex:1;padding:8px 6px}.cd b{font-size:28px}nav ul{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}}
 @media(prefers-reduced-motion:no-preference){.mist{animation:drift 30s ease-in-out infinite alternate}}
 @keyframes drift{to{transform:translateX(40px)}}
@@ -383,19 +430,20 @@ const meadow=document.getElementById('meadow');
 const FC=['#cd286e','#f4772b','#f1be3d','#b59cde','#d9342b','#e85a9b','#8e2a8a','#fbd66b'];
 const flower=(x,y,R,c)=>{const n=8+Math.floor(r()*6);let o='';for(let i=0;i<n;i++){const a=i*360/n;o+=`<ellipse cx="${x}" cy="${(y-R*.55).toFixed(1)}" rx="${(R*.28).toFixed(1)}" ry="${(R*.6).toFixed(1)}" fill="${c}" transform="rotate(${a.toFixed(0)} ${x} ${y})"/>`}return o+`<circle cx="${x}" cy="${y}" r="${(R*.28).toFixed(1)}" fill="${c==='#f1be3d'||c==='#fbd66b'?'#c95a1c':'#f1be3d'}"/>`};
 let m='';
-for(let i=0;i<18;i++){const x=(r()*1600).toFixed(0),hgt=120+r()*120,c=r()<.5?'#f4772b':'#d9342b',y0=900-r()*30;m+=`<rect x="${x}" y="${(y0-hgt).toFixed(0)}" width="12" height="${hgt.toFixed(0)}" rx="3" fill="${c}"/><path d="M${+x+6} ${(y0-hgt-26).toFixed(0)} q-8 14 0 22 q8 -8 0 -22z" fill="#fde68a"/>`}
-for(let i=0;i<95;i++){const x=+(r()*1640-20).toFixed(0),y=+(800+r()*110).toFixed(0),R=+(14+r()*30).toFixed(0);m+=`<path d="M${x} ${y} q${(r()*20-10).toFixed(0)} 40 0 ${100}" stroke="#5f6a2a" stroke-width="4" fill="none"/>`+flower(x,y,R,FC[Math.floor(r()*FC.length)])}
+for(let i=0;i<18;i++){const x=(r()*1600).toFixed(0),hgt=120+r()*120,c=r()<.5?'#f4772b':'#d9342b',y0=900-r()*30;m+=`<rect x="${x}" y="${(y0-hgt).toFixed(0)}" width="12" height="${hgt.toFixed(0)}" rx="3" fill="${c}"/><path class="flame" style="animation-delay:-${(r()*2).toFixed(2)}s" d="M${+x+6} ${(y0-hgt-26).toFixed(0)} q-8 14 0 22 q8 -8 0 -22z" fill="#fde68a"/>`}
+for(let i=0;i<95;i++){const x=+(r()*1640-20).toFixed(0),y=+(800+r()*110).toFixed(0),R=+(14+r()*30).toFixed(0);m+=`<g class="fl" style="animation-delay:-${(r()*5).toFixed(2)}s;animation-duration:${(3+r()*3).toFixed(2)}s"><path d="M${x} ${y} q${(r()*20-10).toFixed(0)} 40 0 ${100}" stroke="#5f6a2a" stroke-width="4" fill="none"/>`+flower(x,y,R,FC[Math.floor(r()*FC.length)])+'</g>'}
+for(let i=0;i<9;i++){const y=(60+r()*420).toFixed(0);m+=`<ellipse class="petal" cx="1660" cy="${y}" rx="9" ry="5" fill="${FC[i%FC.length]}" style="animation-delay:-${(r()*16).toFixed(1)}s;animation-duration:${(13+r()*8).toFixed(1)}s"/>`}
 meadow.innerHTML=m;
 const disco=document.getElementById('disco');
-let dz='';for(const [x,y,R] of [[960,120,40],[1290,230,34],[1180,60,22]]){dz+=`<line x1="${x}" y1="0" x2="${x}" y2="${y-R}" stroke="#e9e3f5" stroke-width="2"/><g clip-path="url(#ball${R})"><circle cx="${x}" cy="${y}" r="${R}" fill="url(#mir)"/>`;for(let k=-R;k<R;k+=9)dz+=`<line x1="${x-R}" y1="${y+k}" x2="${x+R}" y2="${y+k}" stroke="#5e5a78" stroke-width="1"/><line x1="${x+k}" y1="${y-R}" x2="${x+k}" y2="${y+R}" stroke="#5e5a78" stroke-width="1"/>`;dz+=`</g><clipPath id="ball${R}"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath><circle cx="${x-R*.35}" cy="${y-R*.35}" r="${R*.18}" fill="#fff" opacity=".9"/>`}
+let dz='';for(const [x,y,R] of [[960,120,40],[1290,230,34],[1180,60,22]]){dz+=`<g class="swing" style="transform-origin:${x}px 0px;animation-delay:-${(r()*3).toFixed(1)}s"><line x1="${x}" y1="0" x2="${x}" y2="${y-R}" stroke="#e9e3f5" stroke-width="2"/><g clip-path="url(#ball${R})"><circle cx="${x}" cy="${y}" r="${R}" fill="url(#mir)"/>`;for(let k=-R;k<R;k+=9)dz+=`<line x1="${x-R}" y1="${y+k}" x2="${x+R}" y2="${y+k}" stroke="#5e5a78" stroke-width="1"/><line x1="${x+k}" y1="${y-R}" x2="${x+k}" y2="${y+R}" stroke="#5e5a78" stroke-width="1"/>`;dz+=`</g><clipPath id="ball${R}"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath><circle cx="${x-R*.35}" cy="${y-R*.35}" r="${R*.18}" fill="#fff" opacity=".9"/>`;for(let g=0;g<3;g++){const a=r()*6.28,d=R*(.3+r()*.6);dz+=`<path class="glint" style="animation-delay:-${(r()*2.4).toFixed(1)}s" d="M${(x+Math.cos(a)*d).toFixed(0)} ${(y+Math.sin(a)*d-7).toFixed(0)} l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fff"/>`}dz+='</g>'}
 disco.innerHTML=dz;
 
 const T=new Date('2027-09-28T00:00:00+02:00').getTime();
 const cd=document.getElementById('cd');
 const pl=(n,a,b2,c)=>n===1?a:(n>=2&&n<=4?b2:c);
-const tick=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60;
-cd.innerHTML=[[D,pl(D,'den','dny','dní')],[H,pl(H,'hodina','hodiny','hodin')],[M,pl(M,'minuta','minuty','minut')]].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')};
-tick();const iv=setInterval(tick,30000);
+const tick=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,S=Math.floor(d/1e3)%60;
+cd.innerHTML=[[D,pl(D,'den','dny','dní')],[H,pl(H,'hodina','hodiny','hodin')],[M,pl(M,'minuta','minuty','minut')],[S,pl(S,'sekunda','sekundy','sekund')]].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')};
+tick();const iv=setInterval(tick,1000);
 
 const EV={t:'Svatba Terezy a Lukáše',loc:'Trojhouse, Trojanovice',d:'Svatba v Beskydech. Podrobnosti a program najdete na svatebním webu.',s:'20270928',e:'20270929'};
 document.getElementById('gcal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:EV.t,dates:EV.s+'/'+EV.e,location:EV.loc,details:EV.d});
@@ -408,6 +456,8 @@ const icsb=document.getElementById('ics'),icsst=document.getElementById('icsst')
 icsb.addEventListener('click',async()=>{icsst.textContent='';if(!dl){localSave('svatba-2027-09-28.ics',new Blob([ics],{type:'text/calendar'}));return}try{const r=await dl.save({filename:'svatba-2027-09-28.ics',data:new Blob([ics],{type:'text/calendar'})});icsst.textContent=r?.status==='saved'?'Hotovo, otevřete soubor a přidejte do kalendáře.':''}catch(e){icsst.textContent=e?.code==='cancelled'||e?.code==='declined'?'':'Uložení se nepovedlo, zkuste Google Kalendář.'}})})();
 
 const $=id=>document.getElementById(id);
+{const hero=document.querySelector('.hero');const C=['#cd286e','#f4772b','#f1be3d','#b59cde','#1d647b','#879041'];
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)hero.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,summary,details,.ask'))return;const H=hero.getBoundingClientRect();for(let i=0;i<12;i++){const d=document.createElement('i');d.className='burst';const a=Math.random()*6.28,v=50+Math.random()*80;d.style.left=(e.clientX-H.left)+'px';d.style.top=(e.clientY-H.top)+'px';d.style.background=C[i%6];d.style.setProperty('--dx',Math.cos(a)*v+'px');d.style.setProperty('--dy',Math.sin(a)*v+'px');hero.append(d);setTimeout(()=>d.remove(),900)}})}
 if(!window.claude){const adm=()=>{const on=location.hash==='#provas';$('provas').hidden=!on;$('adminlink').hidden=true;if(on)$('provas').scrollIntoView()};adm();addEventListener('hashchange',adm)}
 {
 const hero=document.querySelector('.hero'),nob=$('nob'),yesb=$('yesb');
@@ -423,7 +473,7 @@ const x=16+Math.random()*Math.max(0,H.width-w-32),y=70+Math.random()*Math.max(0,
 nob.style.left=x+'px';nob.style.top=y+'px';
 nob.textContent=LINES[Math.min(tries,LINES.length-1)];
 nob.style.transform=`scale(${Math.max(.55,1-tries*.06)})`;
-yesb.style.transform=`scale(${Math.min(1.5,1+tries*.07)})`;
+yesb.style.scale=String(Math.min(1.5,1+tries*.07));
 if(!RM){const q=document.createElement('div');q.className='fun';q.textContent=QUIPS[tries%QUIPS.length];q.style.left=Math.min(x,H.width-160)+'px';q.style.top=Math.max(8,y-38)+'px';hero.append(q);setTimeout(()=>q.remove(),1700)}};
 nob.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge()});
 nob.addEventListener('pointerdown',dodge);
