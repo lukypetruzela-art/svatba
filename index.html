@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Svatba Terezy a Lukáše, 28. 9. 2027, Trojhouse, Trojanovice">
+<style>img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Tereza a Lukáš</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, joyful and colourful
+   IDEA the 'petrol table' mood: petrol ground, meadow flowers, orange candles and disco balls over Beskydy ridges, signed by the Trojhouse logo
+   PICTURE full-bleed scene: petrol-to-lilac sky, olive and petrol ridges, chalet, a meadow of flowers in the palette
+   COLOUR cream ground, Trojhouse brown ink, petrol leading, fuchsia accent, mandarin, marigold, olive, lilac as band tints
+   TYPE Cormorant Garamond for names and headings + Karla for text
+   LAYOUT laptop: scene fills the first screen, names upper-left, date and countdown lower; phone: same scene, text stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f5efe7,#1f1914);--ink:light-dark(#3a2f26,#f3ede6);--soft:light-dark(#6e6257,#bdb1a5);--slate:light-dark(#1d647b,#7cc3d8);--slate2:light-dark(#e3ece9,#22302f);--rowan:light-dark(#cd286e,#f06fa3);--line:light-dark(#e2d8cc,#3d332b);--field:light-dark(#fffcf8,#2a221c);--brown:#4a3e32;--petrol:#1d647b;--fuchsia:#cd286e;--mandarin:#f4772b;--marigold:#f1be3d;--olive:#879041;--lilac:#b59cde;--t-lilac:light-dark(#ede6f8,#2c2638);--t-mari:light-dark(#fbefd0,#332b17);--t-mand:light-dark(#fde4d4,#36251a);--t-olive:light-dark(#eceedb,#272a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(34px,5vw,48px);margin-bottom:.4em}
+h3{font-size:26px;margin-bottom:.3em}
+p{margin:0 0 .8em}
+a{color:var(--slate)}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:0 auto}
+.tint{background:var(--slate2)}
+.ask{display:flex;align-items:center;gap:10px;background:rgba(20,62,76,.82);border-radius:999px;padding:6px 6px 6px 18px}
+.ask b{font:600 24px/1 "Cormorant Garamond",serif}
+#yesb{transition:transform .25s}
+.nob{background:#fff;color:var(--brown);touch-action:none;transition:left .35s cubic-bezier(.3,1.5,.5,1),top .35s cubic-bezier(.3,1.5,.5,1),transform .3s}
+.nob.away{position:absolute;z-index:8;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.fun{position:absolute;z-index:9;background:#fff;color:var(--brown);font-weight:700;font-size:14px;border-radius:10px;padding:6px 10px;pointer-events:none;animation:pop 1.6s forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+.conf{position:fixed;top:-20px;width:10px;height:16px;z-index:30;pointer-events:none;border-radius:2px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.quick{background:var(--petrol);color:#fff;padding-block:22px}
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px}
+.qgrid span{display:block;font-size:14px;opacity:.85}
+.qgrid b{display:block;font:600 24px/1.15 "Cormorant Garamond",serif}
+.qgrid small{font-size:14px}
+.qgrid a{color:#f7d27a}
+.simple{list-style:none;margin:0;padding:0}
+.simple li{padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.simple b{display:block}
+@media(max-width:760px){.qgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.t-lilac{background:var(--t-lilac)}
+.t-mari{background:var(--t-mari)}
+.t-mand{background:var(--t-mand)}
+.t-olive{background:var(--t-olive)}
+.logo{display:block;background:currentColor;-webkit-mask:url(trojhouse-logo.png) center/contain no-repeat;mask:url(trojhouse-logo.png) center/contain no-repeat;aspect-ratio:375/330}
+.hero .logo{position:absolute;top:clamp(20px,4vw,44px);right:max(5vw,16px);width:clamp(76px,10vw,120px);color:#fff;opacity:.92}
+.venue{display:flex;gap:18px;align-items:center;margin-bottom:12px}
+.venue .logo{width:96px;color:var(--brown);flex:none}
+.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.palette span{display:block;border-radius:10px;padding:26px 8px 6px;font-size:13px;color:#fff;font-weight:700}
+.palette span.dk{color:#3a2f26}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav ul{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px 20px;flex-wrap:wrap;max-width:1140px;font-size:15px}
+nav a{color:var(--ink);text-decoration:none}
+nav li{flex:none}
+@media(max-width:600px){.hero .logo{display:none}}
+nav a:hover{color:var(--rowan)}
+nav .rs{color:var(--rowan);font-weight:700}
+.hero{position:relative;min-height:min(92svh,860px);display:grid;align-content:space-between;color:#fff;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;padding:clamp(36px,7vw,96px) max(5vw,16px) 0;max-width:1240px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(56px,10vw,120px);font-weight:500}
+.hero h1 span{display:block;font-size:.45em;font-style:italic;margin:.1em 0}
+.hero .lead{font-size:clamp(18px,2.2vw,22px);margin-top:14px;max-width:30em}
+.when{background:rgba(20,62,76,.82);border-radius:12px;padding:12px 16px}
+.hero .low{position:relative;padding:0 max(5vw,16px) clamp(24px,4vw,48px);max-width:1240px;width:100%;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+.cd{display:flex;gap:10px}
+.cd div{background:rgba(20,62,76,.82);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 12px;text-align:center;min-width:68px}
+.cd b{display:block;font:600 34px/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums}
+.cd small{font-size:13px;opacity:.9}
+.btn{display:inline-block;background:var(--rowan);color:#fff;border:0;border-radius:999px;padding:13px 26px;font:700 16px Karla,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:start}
+.ghost{background:rgba(20,62,76,.82);border:1px solid rgba(255,255,255,.6);list-style:none}
+.ghost::-webkit-details-marker{display:none}
+.cal{position:relative}
+.calm{position:absolute;right:0;bottom:calc(100% + 8px);z-index:4;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:4px;min-width:230px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.calm a,.calm button{display:block;text-align:left;font:500 16px Karla,sans-serif;color:var(--ink);background:none;border:0;border-radius:8px;padding:11px 12px;text-decoration:none;cursor:pointer}
+.calm a:hover,.calm button:hover{background:var(--slate2)}
+#icsst{font-size:13px;color:var(--soft);padding:0 12px}
+#icsst:empty{display:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.story p{font-size:18px}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.sched time{font:600 32px/1 "Cormorant Garamond",serif;color:var(--slate);white-space:nowrap}
+.sched li:nth-child(6n+2) time{color:var(--rowan)}
+.sched li:nth-child(6n+3) time{color:light-dark(#c5571a,var(--mandarin))}
+.sched li:nth-child(6n+4) time{color:light-dark(#6b7330,#b9c26a)}
+.sched li:nth-child(6n+5) time{color:light-dark(#7a5fb0,var(--lilac))}
+.sched li:nth-child(6n) time{color:light-dark(#a87a0c,var(--marigold))}
+.sched b{display:block}
+.sched span{color:var(--soft);font-size:15px}
+.route{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:18px}
+.route svg{width:100%;height:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px;margin-top:20px}
+.facts div{border-top:4px solid var(--slate);padding-top:10px}
+.facts div:nth-child(2){border-color:var(--mandarin)}
+.facts div:nth-child(3){border-color:var(--rowan)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px}
+.card{background:var(--field);border:1px solid var(--line);border-top:6px solid var(--marigold);border-radius:14px;padding:20px}
+.card:nth-child(2){border-top-color:var(--mandarin)}
+.card:nth-child(3){border-top-color:var(--olive)}
+.card .m{color:var(--soft);font-size:15px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.sw{display:flex;gap:8px;margin-top:10px}
+.sw i{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 20px;background:var(--field);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+label small{font-weight:400;color:var(--soft)}
+input,select,textarea{width:100%;font:16px Karla,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:90px;resize:vertical}
+fieldset{border:0;margin:0;padding:0}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg label{font-weight:500;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;margin:0}
+.seg input{width:auto;accent-color:var(--rowan)}
+.seg label:has(input:checked){border-color:var(--rowan);background:color-mix(in srgb,var(--rowan) 10%,transparent)}
+.note{font-size:14px;color:var(--soft)}
+.ok{grid-column:1/-1;background:color-mix(in srgb,var(--slate) 12%,transparent);border-radius:12px;padding:16px}
+.err{color:var(--rowan);font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:20px}
+.gal figure{margin:0;position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--slate2)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .ph{display:grid;place-items:center;color:var(--soft);font-size:14px;border:1px dashed var(--line)}
+.gal button{position:absolute;top:6px;right:6px;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:13px Karla,sans-serif;padding:4px 10px;cursor:pointer}
+.galtop{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.share{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:26em}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(10,15,14,.92);display:grid;place-items:center;padding:16px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{font-weight:500;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;margin:0}
+.chk input{width:auto;accent-color:var(--rowan)}
+.chk label:has(input:checked){border-color:var(--rowan);background:color-mix(in srgb,var(--rowan) 10%,transparent)}
+.sub{font-weight:700;font-size:14px;color:var(--soft);margin:12px 0 6px}
+.seatres{margin-top:14px}
+.seatcard{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:10px}
+.seatcard .tn{font:600 54px/1 "Cormorant Garamond",serif;color:var(--rowan);text-align:center;min-width:1.4em}
+.seatcard small{display:block;color:var(--soft);font-size:14px}
+.qrbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;max-width:34em}
+.qr{background:#fff;padding:8px;border-radius:8px;width:136px;height:136px}
+.qr img,.qr canvas{width:120px!important;height:120px!important;display:block}
+.lnk{background:none;border:0;padding:6px 0;color:var(--slate);font:700 15px Karla,sans-serif;text-decoration:underline;cursor:pointer}
+.admin{border-top:6px solid var(--slate)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:20px 0}
+.kpi div{background:var(--slate2);border-radius:12px;padding:14px}
+.kpi div:nth-child(2){background:var(--t-mand)}
+.kpi div:nth-child(3){background:var(--t-lilac)}
+.kpi div:nth-child(4){background:var(--t-mari)}
+.kpi div:nth-child(5){background:var(--t-olive)}
+.kpi b{display:block;font:600 40px/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.panel{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel .m{color:var(--soft);font-size:15px;margin:0}
+.wide{grid-column:1/-1}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:15px;margin:6px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--slate)}
+.bar i.sp{background:var(--rowan)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+#buy{width:100%;border-collapse:collapse;font-size:15px}
+#buy th,#buy td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+#buy td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.lst{margin:0;padding-left:1.2em;font-size:15px}
+.lst li{margin:4px 0}
+.lst small{color:var(--soft)}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}.qrbox{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--brown);color:#f4f0ec;text-align:left}
+footer a{color:#f7d27a}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+footer .logo{width:130px;color:#f4f0ec}
+.stripe{height:10px;background:linear-gradient(90deg,var(--petrol) 0 16.66%,var(--fuchsia) 0 33.33%,var(--mandarin) 0 50%,var(--marigold) 0 66.66%,var(--olive) 0 83.33%,var(--lilac) 0)}
+@media(max-width:760px){.two,.trio{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.cd div{min-width:0;flex:1;padding:8px 6px}.cd b{font-size:28px}nav ul{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}}
+@media(prefers-reduced-motion:no-preference){.mist{animation:drift 30s ease-in-out infinite alternate}}
+@keyframes drift{to{transform:translateX(40px)}}
+</style>
+
+<nav><ul>
+<li><a href="#program">Program</a></li><li><a href="#misto">Místo</a></li><li><a href="#ubytovani">Ubytování</a></li><li><a href="#info">Dress code a dary</a></li><li><a href="#galerie">Fotky</a></li><li><a class="rs" href="#rsvp">Přijdete?</a></li>
+</ul></nav>
+
+<header class="hero">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d647b"/><stop offset=".5" stop-color="#8d86c4"/><stop offset=".8" stop-color="#e9a07a"/><stop offset="1" stop-color="#f1be3d"/></linearGradient>
+<linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b86c9"/><stop offset="1" stop-color="#b59cde"/></linearGradient>
+<radialGradient id="mir" cx=".35" cy=".35"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9c3dd"/><stop offset="1" stop-color="#6c6890"/></radialGradient>
+<g id="tree"><path d="M0 0 L-9 22 L-4 22 L-12 40 L-5 40 L-14 60 L14 60 L5 40 L12 40 L4 22 L9 22Z"/></g>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1180" cy="540" r="78" fill="#f1be3d"/>
+<g id="disco"></g>
+<path fill="url(#far)" d="M0 600 C180 540 300 500 420 520 C560 545 640 470 780 455 C900 440 980 500 1100 490 C1240 478 1360 430 1480 470 L1600 500 V900 H0Z"/>
+<path class="mist" fill="#fff" opacity=".18" d="M-60 600 C200 570 400 610 700 585 C1000 560 1200 600 1700 580 V640 H-60Z"/>
+<path fill="#879041" d="M0 660 C160 610 280 590 400 610 C540 632 620 560 760 548 C860 540 940 590 1060 600 C1200 612 1300 560 1440 575 C1520 584 1570 600 1600 610 V900 H0Z"/>
+<path fill="#1d647b" d="M0 740 C200 690 360 680 520 700 C700 722 820 660 980 660 C1140 660 1260 720 1420 705 L1600 690 V900 H0Z"/>
+<g fill="#164e60" id="forest"></g>
+<g transform="translate(1010 640)">
+<path d="M0 40 L60 0 L120 40Z" fill="#f4772b"/>
+<rect x="12" y="40" width="96" height="44" fill="#4a3e32"/>
+<rect x="28" y="52" width="16" height="14" fill="#f8d48a"/><rect x="76" y="52" width="16" height="14" fill="#f8d48a"/>
+<path d="M60 0 L120 40 L112 40 L60 6Z" fill="#c95a1c"/>
+</g>
+<path fill="#4a3e32" d="M0 800 C260 770 520 780 800 800 C1080 820 1340 780 1600 790 V900 H0Z"/>
+<g id="meadow"></g>
+</svg>
+<span class="logo" role="img" aria-label="Trojhouse"></span>
+<div class="in">
+<h1>Tereza<span>&amp;</span>Lukáš</h1>
+<p class="lead">Budeme se brát a chceme, abyste byli u toho.</p>
+</div>
+<div class="low">
+<div class="when">
+<div style="font:600 clamp(28px,4vw,40px)/1.1 'Cormorant Garamond',serif">úterý 28. září 2027</div>
+<div>Trojhouse, Trojanovice · Beskydy</div>
+</div>
+<div class="cd" id="cd" aria-label="Odpočet do svatby"></div>
+<div class="acts">
+<div class="ask"><b>Přijdete?</b><button type="button" class="btn" id="yesb">Ano!</button><button type="button" class="btn nob" id="nob">Ne</button></div>
+<details class="cal"><summary class="btn ghost">Uložit datum</summary>
+<div class="calm">
+<button type="button" id="ics" hidden>iPhone, Android, Outlook</button>
+<a id="gcal" href="#">Google Kalendář</a>
+<span id="icsst" aria-live="polite"></span>
+</div></details>
+</div>
+</div>
+</header>
+
+<section class="band quick" aria-label="Ve zkratce"><div class="wrap qgrid">
+<div><span>Kdy</span><b>úterý 28. 9. 2027</b><small>obřad ve 14:00, příjezd od 13:00</small></div>
+<div><span>Kde</span><b>Trojhouse, Trojanovice</b><small><a href="#misto">jak se tam dostat</a></small></div>
+<div><span>Odpověď prosíme do</span><b>30. 6. 2027</b><small><a href="#rsvp">odpovědět</a></small></div>
+<div><span>Oblečení</span><b>Slavnostně a barevně</b><small><a href="#info">barvy svatby</a></small></div>
+</div></section>
+
+<section class="band t-lilac" id="program"><div class="wrap two">
+<div><h2>Program dne</h2><p>28. září je státní svátek, takže máte volno.</p><p class="note">Časy jsou zatím orientační.</p></div>
+<ol class="sched">
+<li><time>13:00</time><div><b>Příjezd hostů a welcome drink</b></div></li>
+<li><time>14:00</time><div><b>Obřad</b><span>Venku, za deště uvnitř</span></div></li>
+<li><time>14:45</time><div><b>Gratulace a focení</b></div></li>
+<li><time>16:00</time><div><b>Svatební hostina</b></div></li>
+<li><time>18:30</time><div><b>Dort a první tanec</b></div></li>
+<li><time>20:00</time><div><b>Párty do noci</b></div></li>
+</ol>
+</div></section>
+
+<section class="band" id="misto"><div class="wrap two">
+<div>
+<div class="venue"><span class="logo" role="img" aria-label="Logo Trojhouse"></span><h2 style="margin:0">Místo</h2></div>
+<p><b>Trojhouse, Trojanovice</b><br>Beskydy, kousek od Frenštátu pod Radhoštěm.</p>
+<p><a class="btn" href="https://mapy.cz/zakladni?q=Trojhouse%20Trojanovice">Navigovat (Mapy.cz)</a>&nbsp; <a href="https://www.google.com/maps/search/?api=1&query=Trojhouse%20Trojanovice">Google Maps</a></p>
+</div>
+<div class="facts">
+<div><b>Autem</b><p>Přes Frenštát pod Radhoštěm směr Trojanovice.</p></div>
+<div><b>Parkování</b><p>U místa. Podrobnosti doplníme.</p></div>
+<div><b>Vlakem</b><p>Do Frenštátu pod Radhoštěm, odtud vás svezeme. Napište to ve formuláři.</p></div>
+</div>
+</div></section>
+
+<section class="band t-mari" id="ubytovani"><div class="wrap two">
+<div><h2>Ubytování</h2><p>Chcete zůstat přes noc? Zaškrtněte to ve formuláři a my se ozveme.</p></div>
+<ul class="simple">
+<li><b>Přímo v Trojhousu</b> podle volné kapacity</li>
+<li><b>Penziony v Trojanovicích</b> pár minut autem</li>
+<li><b>Hotely ve Frenštátu</b> pro ty, kdo jedou vlakem</li>
+</ul>
+</div></section>
+
+<section class="band" id="info"><div class="wrap trio">
+<div id="dresscode"><h2>Dress code</h2><p>Slavnostně a barevně. Inspirujte se barvami naší svatby, bílou nechte nevěstě. Večer bývá v horách chladno.</p>
+<div class="palette" aria-label="Barvy svatby"><span style="background:#1d647b">Petrolejová</span><span style="background:#cd286e">Fuchsiová</span><span style="background:#f4772b">Mandarinková</span><span class="dk" style="background:#f1be3d">Měsíčková</span><span style="background:#879041">Olivová</span><span class="dk" style="background:#b59cde">Šeříková</span></div></div>
+<div id="dary"><h2>Dary</h2><p>Největší dar je, že přijedete. Pokud chcete, potěší nás příspěvek na společnou cestu.</p></div>
+<div id="kontakty"><h2>Kontakty</h2>
+<p><b>Tereza</b> +420 555 123 456<br><b>Lukáš</b> +420 555 654 321<br><b>Svědek</b> +420 555 111 222</p>
+<p class="note">Čísla jsou ukázková.</p></div>
+</div></section>
+
+<section class="band t-mand" id="rsvp"><div class="wrap two">
+<div><h2>Přijdete?</h2><p>Prosíme do <b>30. června 2027</b>. Zabere to minutu.</p><p class="note">E-mail je nepovinný.</p></div>
+<form id="f" novalidate>
+<div class="full"><label for="name">Jméno a příjmení</label><input id="name" autocomplete="name" required></div>
+<fieldset class="full"><label>Přijedete?</label><div class="seg">
+<label><input type="radio" name="att" value="ano" checked> Ano, rádi</label>
+<label><input type="radio" name="att" value="ne"> Bohužel ne</label>
+</div></fieldset>
+<div class="yes"><label for="adults">Počet dospělých</label><select id="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div class="yes"><label for="kids">Počet dětí</label><select id="kids"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div class="full yes kidsx"><label for="kidsage">Věk dětí <small>(kvůli židličkám a menu)</small></label><input id="kidsage" placeholder="např. 3 a 7 let"></div>
+<div class="full yes"><label for="diet">Strava a alergie</label><input id="diet" placeholder="vegetarián, bez lepku, alergie na ořechy…"></div>
+<fieldset class="full yes"><label>Potřebujete ubytování?</label><div class="seg">
+<label><input type="radio" name="acc" value="ne" checked> Ne</label>
+<label><input type="radio" name="acc" value="1 noc"> Ano, 1 noc</label>
+<label><input type="radio" name="acc" value="2 noci"> Ano, 2 noci</label>
+</div></fieldset>
+<fieldset class="full yes"><label>Co budete pít? <small>(i víc možností)</small></label>
+<div class="chk" id="drinks">
+<label><input type="checkbox" value="vino"> Víno</label>
+<label><input type="checkbox" value="prosecco"> Prosecco</label>
+<label><input type="checkbox" value="aperol"> Aperol spritz</label>
+<label><input type="checkbox" value="pivo"> Pivo</label>
+</div>
+<p class="sub">Tvrdý alkohol</p>
+<div class="chk" id="spirits">
+<label><input type="checkbox" value="slivovice"> Slivovice</label>
+<label><input type="checkbox" value="rum"> Rum</label>
+<label><input type="checkbox" value="whiskey"> Whiskey</label>
+<label><input type="checkbox" value="gin"> Gin</label>
+<label><input type="checkbox" value="jine"> Jiný</label>
+</div></fieldset>
+<fieldset class="full yes"><label>Vodní dýmka?</label><div class="seg">
+<label><input type="radio" name="hookah" value="ne" checked> Ne</label>
+<label><input type="radio" name="hookah" value="ano"> Ano</label>
+</div></fieldset>
+<div class="full yes"><label for="fav">Váš oblíbený drink <small>(nepovinné)</small></label><input id="fav" placeholder="např. hugo, mojito, medovina…"></div>
+<fieldset class="full yes"><label>Spolujízda</label><div class="seg">
+<label><input type="radio" name="ride" value="" checked> Neřeším</label>
+<label><input type="radio" name="ride" value="hledam"> Hledám místo v autě</label>
+<label><input type="radio" name="ride" value="nabizim"> Nabízím volná místa</label>
+</div></fieldset>
+<div class="ridex yes" hidden><label for="from">Odkud pojedete</label><input id="from" placeholder="např. Ostrava"></div>
+<div class="ridex yes" hidden><label for="seats">Počet míst</label><select id="seats"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div class="ridex yes full" hidden><label for="phone">Telefon pro domluvu <small>(uvidí jen novomanželé)</small></label><input id="phone" type="tel" autocomplete="tel"></div>
+<div class="full yes"><label for="song">Písnička, na kterou půjdete tančit</label><input id="song" placeholder="interpret a název"></div>
+<div class="full"><label for="email">E-mail <small>(nepovinné)</small></label><input id="email" type="email" autocomplete="email"></div>
+<div class="full"><label for="msg">Vzkaz <small>(nepovinné)</small></label><textarea id="msg"></textarea></div>
+<div class="full"><button class="btn" type="submit">Odeslat odpověď</button> <span class="err" id="err"></span></div>
+<p class="note full">Návrh: odpověď se zatím nikam neukládá, jen se přidá do ukázkového přehledu v sekci „Pro vás“.</p>
+</form>
+</div></section>
+
+<section class="band t-olive" id="stul"><div class="wrap two">
+<div><h2>Najděte svůj stůl</h2><p>Zveřejníme týden před svatbou.</p><p class="note">Ukázka, zkuste „Nováková“.</p></div>
+<div>
+<label for="seatq">Vaše jméno nebo příjmení</label><input id="seatq" autocomplete="off" placeholder="např. Nováková">
+<div id="seatres" class="seatres" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section class="band" id="galerie"><div class="wrap">
+<div class="galtop">
+<div style="max-width:36em"><h2>Fotky</h2><p>Po svatbě tu budou fotky od fotografa. Své fotky nahrajte do společného alba.</p></div>
+<div class="share qrbox"><div id="qr" class="qr" role="img" aria-label="QR kód na společné album"></div><div><b>Nahrajte své fotky</b><p class="note" style="margin:4px 0 12px">Naskenujte QR kód, najdete ho i na stolech.</p><a class="btn" id="albumlink" href="#galerie">Otevřít album</a><p class="note" style="margin:10px 0 0">QR je zatím ukázkový. Po vložení odkazu na album bude fungovat.</p><button type="button" class="lnk" id="qrdl" hidden>Stáhnout QR pro tisk na stoly</button></div></div>
+</div>
+<div id="up" hidden style="margin-top:20px"><label for="pick">Nahrát fotky do galerie <small>(vidíš jen ty jako správce)</small></label><input id="pick" type="file" accept="image/*" multiple style="max-width:28em"> <span class="note" id="upst" aria-live="polite"></span></div>
+<div class="gal" id="gal"><figure class="ph">Fotka</figure><figure class="ph">Fotka</figure><figure class="ph">Fotka</figure><figure class="ph">Fotka</figure></div>
+<p class="note" id="galnote" style="margin-top:10px">Zatím tu nic není. Fotky přibudou po svatbě.</p>
+</div></section>
+
+<section class="band admin" id="provas"><div class="wrap">
+<div class="galtop"><div><h2>Pro vás</h2><p style="max-width:40em">Přehled pro novomanžele. Na ostrém webu ho uvidíte jen vy, hosté ne. Teď ukazuje smyšlené odpovědi. Když vyplníš formulář výš, tvoje odpověď se sem přidá.</p></div>
+<button type="button" class="btn" id="csv" hidden>Stáhnout odpovědi (Excel)</button></div>
+<div class="kpi" id="kpi"></div>
+<div class="grid2">
+<div class="panel"><h3>Co se bude pít</h3><div id="dbars"></div><p class="sub" style="margin-top:14px">Oblíbené drinky</p><p id="favs" class="m"></p></div>
+<div class="panel"><h3>Odhad nákupu alkoholu</h3><div class="scroll"><table id="buy"></table></div><p class="note" style="margin-top:8px">Hrubý odhad podle odpovědí a běžných svatebních měr: víno asi půl lahve na pijáka, pivo 4 piva, aperol 3 drinky, tvrdý asi 6 panáků na pijáka rozdělených mezi zvolené druhy, k tomu přípitek proseccem pro všechny dospělé. Plus 10 % rezerva.</p></div>
+<div class="panel"><h3>Strava a alergie</h3><ul id="diets" class="lst"></ul></div>
+<div class="panel"><h3>Ještě neodpověděli</h3><ul id="pending" class="lst"></ul><p class="sub" style="margin-top:12px">Text připomínky</p><p class="m" id="remtxt"></p><button type="button" class="lnk" id="remcopy">Zkopírovat text</button> <span class="note" id="remst" aria-live="polite"></span></div>
+<div class="panel"><h3>Spolujízda</h3><div id="rides"></div></div>
+<div class="panel"><h3>Playlist od hostů</h3><ol id="songs" class="lst"></ol></div>
+<div class="panel wide"><h3>Ubytování a děti</h3><div id="accs"></div></div>
+</div>
+</div></section>
+
+<div class="stripe" aria-hidden="true"></div>
+<footer class="band"><div class="wrap">
+<div>
+<h2 style="font-size:40px">Těšíme se na vás</h2>
+<p>Tereza &amp; Lukáš · 28. 9. 2027 · Trojhouse, Trojanovice</p>
+<p><a href="#rsvp">Přijdete?</a> · <a href="#kontakty">Kontakty</a> · <a href="#provas" id="adminlink">Pro novomanžele</a></p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+const forest=document.getElementById('forest');
+let h='';
+for(let i=0;i<70;i++){const x=r()*1600,y=720+r()*70,k=.8+r()*1.1;if(x>960&&x<1150)continue;h+=`<use href="#tree" transform="translate(${x.toFixed(0)} ${(y-60*k).toFixed(0)}) scale(${k.toFixed(2)})"/>`}
+forest.innerHTML=h;
+const meadow=document.getElementById('meadow');
+const FC=['#cd286e','#f4772b','#f1be3d','#b59cde','#d9342b','#e85a9b','#8e2a8a','#fbd66b'];
+const flower=(x,y,R,c)=>{const n=8+Math.floor(r()*6);let o='';for(let i=0;i<n;i++){const a=i*360/n;o+=`<ellipse cx="${x}" cy="${(y-R*.55).toFixed(1)}" rx="${(R*.28).toFixed(1)}" ry="${(R*.6).toFixed(1)}" fill="${c}" transform="rotate(${a.toFixed(0)} ${x} ${y})"/>`}return o+`<circle cx="${x}" cy="${y}" r="${(R*.28).toFixed(1)}" fill="${c==='#f1be3d'||c==='#fbd66b'?'#c95a1c':'#f1be3d'}"/>`};
+let m='';
+for(let i=0;i<18;i++){const x=(r()*1600).toFixed(0),hgt=120+r()*120,c=r()<.5?'#f4772b':'#d9342b',y0=900-r()*30;m+=`<rect x="${x}" y="${(y0-hgt).toFixed(0)}" width="12" height="${hgt.toFixed(0)}" rx="3" fill="${c}"/><path d="M${+x+6} ${(y0-hgt-26).toFixed(0)} q-8 14 0 22 q8 -8 0 -22z" fill="#fde68a"/>`}
+for(let i=0;i<95;i++){const x=+(r()*1640-20).toFixed(0),y=+(800+r()*110).toFixed(0),R=+(14+r()*30).toFixed(0);m+=`<path d="M${x} ${y} q${(r()*20-10).toFixed(0)} 40 0 ${100}" stroke="#5f6a2a" stroke-width="4" fill="none"/>`+flower(x,y,R,FC[Math.floor(r()*FC.length)])}
+meadow.innerHTML=m;
+const disco=document.getElementById('disco');
+let dz='';for(const [x,y,R] of [[960,120,40],[1290,230,34],[1180,60,22]]){dz+=`<line x1="${x}" y1="0" x2="${x}" y2="${y-R}" stroke="#e9e3f5" stroke-width="2"/><g clip-path="url(#ball${R})"><circle cx="${x}" cy="${y}" r="${R}" fill="url(#mir)"/>`;for(let k=-R;k<R;k+=9)dz+=`<line x1="${x-R}" y1="${y+k}" x2="${x+R}" y2="${y+k}" stroke="#5e5a78" stroke-width="1"/><line x1="${x+k}" y1="${y-R}" x2="${x+k}" y2="${y+R}" stroke="#5e5a78" stroke-width="1"/>`;dz+=`</g><clipPath id="ball${R}"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath><circle cx="${x-R*.35}" cy="${y-R*.35}" r="${R*.18}" fill="#fff" opacity=".9"/>`}
+disco.innerHTML=dz;
+
+const T=new Date('2027-09-28T14:00:00+02:00').getTime();
+const cd=document.getElementById('cd');
+const pl=(n,a,b2,c)=>n===1?a:(n>=2&&n<=4?b2:c);
+const tick=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60;
+cd.innerHTML=[[D,pl(D,'den','dny','dní')],[H,pl(H,'hodina','hodiny','hodin')],[M,pl(M,'minuta','minuty','minut')]].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')};
+tick();const iv=setInterval(tick,30000);
+
+const EV={t:'Svatba Terezy a Lukáše',loc:'Trojhouse, Trojanovice',d:'Svatba v Beskydech. Program, místo a potvrzení účasti najdete na svatebním webu.',s:'20270928T130000',e:'20270929T020000'};
+document.getElementById('gcal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:EV.t,dates:EV.s+'/'+EV.e,ctz:'Europe/Prague',location:EV.loc,details:EV.d});
+const esc=v=>v.replace(/([,;\\])/g,'\\$1');
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//svatba//CZ','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:svatba-20270928@trojhouse','DTSTAMP:20261202T000000Z','DTSTART;TZID=Europe/Prague:'+EV.s,'DTEND;TZID=Europe/Prague:'+EV.e,'SUMMARY:'+esc(EV.t),'LOCATION:'+esc(EV.loc),'DESCRIPTION:'+esc(EV.d),'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:Za týden je svatba','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+const STAND=!window.claude;
+const localSave=(name,blob)=>{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+const icsb=document.getElementById('ics'),icsst=document.getElementById('icsst');
+(async()=>{const dl=STAND?null:await window.claude.use('downloads');if(!dl&&!STAND)return;icsb.hidden=false;
+icsb.addEventListener('click',async()=>{icsst.textContent='';if(!dl){localSave('svatba-2027-09-28.ics',new Blob([ics],{type:'text/calendar'}));return}try{const r=await dl.save({filename:'svatba-2027-09-28.ics',data:new Blob([ics],{type:'text/calendar'})});icsst.textContent=r?.status==='saved'?'Hotovo, otevřete soubor a přidejte do kalendáře.':''}catch(e){icsst.textContent=e?.code==='cancelled'||e?.code==='declined'?'':'Uložení se nepovedlo, zkuste Google Kalendář.'}})})();
+
+const $=id=>document.getElementById(id);
+if(!window.claude){const adm=()=>{const on=location.hash==='#provas';$('provas').hidden=!on;$('adminlink').hidden=true;if(on)$('provas').scrollIntoView()};adm();addEventListener('hashchange',adm)}
+{
+const hero=document.querySelector('.hero'),nob=$('nob'),yesb=$('yesb');
+const LINES=['Ne','Určitě?','Fakt ne?','Chyť mě!','Nejde to','Zkus Ano','Ne-e','Vzdej to'];
+const QUIPS=['Tudy ne!','Skoro!','Ani náhodou','Ještě jednou?','Ano je hned vedle','Hihi'];
+let tries=0;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dodge=e=>{if(e){e.preventDefault();e.stopPropagation()}tries++;
+const H=hero.getBoundingClientRect();
+if(!nob.classList.contains('away')){const b=nob.getBoundingClientRect();nob.classList.add('away');nob.style.left=(b.left-H.left)+'px';nob.style.top=(b.top-H.top)+'px';nob.offsetWidth}
+const w=nob.offsetWidth,h=nob.offsetHeight;
+const x=16+Math.random()*Math.max(0,H.width-w-32),y=70+Math.random()*Math.max(0,H.height-h-200);
+nob.style.left=x+'px';nob.style.top=y+'px';
+nob.textContent=LINES[Math.min(tries,LINES.length-1)];
+nob.style.transform=`scale(${Math.max(.55,1-tries*.06)})`;
+yesb.style.transform=`scale(${Math.min(1.5,1+tries*.07)})`;
+if(!RM){const q=document.createElement('div');q.className='fun';q.textContent=QUIPS[tries%QUIPS.length];q.style.left=Math.min(x,H.width-160)+'px';q.style.top=Math.max(8,y-38)+'px';hero.append(q);setTimeout(()=>q.remove(),1700)}};
+nob.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge()});
+nob.addEventListener('pointerdown',dodge);
+nob.addEventListener('click',e=>e.preventDefault());
+nob.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')dodge(e)});
+yesb.addEventListener('click',()=>{
+if(!RM){const C=['#1d647b','#cd286e','#f4772b','#f1be3d','#879041','#b59cde'];for(let i=0;i<70;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=C[i%6];c.style.animationDelay=Math.random()*.6+'s';c.style.animationDuration=(1.8+Math.random()*1.4)+'s';document.body.append(c);setTimeout(()=>c.remove(),4000)}}
+const a=document.querySelector('[name=att][value=ano]');if(a){a.checked=true;a.dispatchEvent(new Event('change',{bubbles:true}))}
+setTimeout(()=>{$('rsvp').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>{try{$('name').focus({preventScroll:true})}catch(e){}},700)},RM?0:600)});
+}
+const h2=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DR={vino:'Víno',prosecco:'Prosecco',aperol:'Aperol spritz',pivo:'Pivo',slivovice:'Slivovice',rum:'Rum',whiskey:'Whiskey',gin:'Gin',jine:'Jiný tvrdý'};
+const SPIR=['slivovice','rum','whiskey','gin','jine'];
+/* Ukázková data: pozvaní hosté a jejich odpovědi */
+const INV=[{n:'Jana a Petr Novákovi',ph:'+420 555 201 301'},{n:'Eva Svobodová',ph:'+420 555 201 302'},{n:'Tomáš Dvořák',ph:'+420 555 201 303'},{n:'Rodina Černých',ph:'+420 555 201 304'},{n:'Lucie Procházková',ph:'+420 555 201 305'},{n:'Martin a Klára Kučerovi',ph:'+420 555 201 306'},{n:'Babička Marie',ph:'+420 555 201 307'},{n:'Ondřej Veselý',ph:'+420 555 201 308'},{n:'Petra a Jakub Horákovi',ph:'+420 555 201 309'},{n:'Strejda Karel',ph:'+420 555 201 310'}];
+const RESP=[
+{n:'Jana a Petr Novákovi',att:'ano',a:2,k:1,ka:'5 let',diet:'',acc:'1 noc',dr:['vino','prosecco','slivovice'],fav:'Hugo',ride:'nabizim',from:'Ostrava',seats:2,song:'Mig 21 – Snadné je žít'},
+{n:'Eva Svobodová',att:'ano',a:1,k:0,diet:'vegetarián',acc:'1 noc',hk:true,dr:['prosecco','aperol'],fav:'Aperol spritz',ride:'hledam',from:'Ostrava',song:'ABBA – Dancing Queen'},
+{n:'Tomáš Dvořák',att:'ano',a:1,k:0,diet:'',acc:'ne',hk:true,dr:['pivo','rum','whiskey'],fav:'Cuba libre',song:'Chinaski – Klára'},
+{n:'Rodina Černých',att:'ano',a:2,k:2,ka:'2 a 8 let',diet:'bez lepku (Anna)',acc:'2 noci',dr:['vino','pivo','slivovice'],song:'Lucie – Amerika'},
+{n:'Lucie Procházková',att:'ne',a:0,k:0},
+{n:'Martin a Klára Kučerovi',att:'ano',a:2,k:0,diet:'alergie na ořechy (Klára)',acc:'ne',dr:['prosecco','pivo','gin'],fav:'Gin tonic',ride:'hledam',from:'Brno',song:'Queen – Don\'t Stop Me Now'},
+{n:'Babička Marie',att:'ano',a:1,k:0,diet:'bez laktózy',acc:'ne',dr:['vino','slivovice'],fav:'Domácí slivovice'}
+];
+const dl$=window.claude?.use?.('downloads')||Promise.resolve(null);
+
+const f=$('f'),err=$('err');
+const sync=()=>{const yes=f.querySelector('[name=att]:checked').value==='ano';f.querySelectorAll('.yes').forEach(e=>e.hidden=!yes);const rv=f.querySelector('[name=ride]:checked').value;f.querySelectorAll('.ridex').forEach(e=>e.hidden=!yes||!rv);f.querySelectorAll('.kidsx').forEach(e=>e.hidden=!yes||$('kids').value==='0')};
+f.addEventListener('change',sync);sync();
+f.addEventListener('submit',e=>{e.preventDefault();const n=$('name').value.trim();
+if(!n){err.textContent='Vyplňte prosím jméno.';$('name').focus();return}
+const yes=f.querySelector('[name=att]:checked').value==='ano';
+const rv=f.querySelector('[name=ride]:checked').value;
+RESP.push(yes?{n,att:'ano',a:+$('adults').value,k:+$('kids').value,ka:$('kidsage').value.trim(),diet:$('diet').value.trim(),acc:f.querySelector('[name=acc]:checked').value,dr:[...f.querySelectorAll('.chk input:checked')].map(i=>i.value),fav:$('fav').value.trim(),hk:f.querySelector('[name=hookah]:checked').value==='ano',ride:rv,from:rv?$('from').value.trim():'',seats:rv==='nabizim'?+$('seats').value:0,song:$('song').value.trim(),email:$('email').value.trim(),msg:$('msg').value.trim(),you:1}:{n,att:'ne',a:0,k:0,email:$('email').value.trim(),msg:$('msg').value.trim(),you:1});
+dash();
+const box=document.createElement('div');box.className='ok';
+box.textContent=yes?`Díky, ${n}! Máme zapsáno. Těšíme se na vás v Beskydech.`:`Díky, ${n}, za odpověď. Budete nám chybět.`;
+f.replaceChildren(box,Object.assign(document.createElement('p'),{className:'note',textContent:'V návrhu se odpověď nikam neuložila, jen se přidala do ukázkového přehledu „Pro vás“.'}))});
+
+/* Zasedací pořádek (ukázka) */
+const TABLES={1:['Jana Nováková','Petr Novák','Babička Marie','Strejda Karel'],2:['Eva Svobodová','Tomáš Dvořák','Lucie Procházková','Ondřej Veselý'],3:['Martin Kučera','Klára Kučerová','Petra Horáková','Jakub Horák'],4:['Anna Černá','Pavel Černý','děti Černých']};
+const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+$('seatq').addEventListener('input',e=>{const q=norm(e.target.value.trim());const out=$('seatres');if(q.length<3){out.textContent='';return}
+const hits=[];for(const[t,ns]of Object.entries(TABLES))for(const p of ns)if(norm(p).includes(q))hits.push([t,p,ns.filter(x=>x!==p)]);
+out.innerHTML=hits.length?hits.slice(0,4).map(([t,p,o])=>`<div class="seatcard"><div class="tn">${h2(t)}</div><div><b>${h2(p)}</b>, stůl ${h2(t)}<small>Sedíte s: ${h2(o.join(', '))}</small></div></div>`).join(''):'<p class="note">Takové jméno nenacházíme. Zkuste příjmení, nebo napište novomanželům.</p>'});
+
+/* QR na album */
+const ALBUM='https://example.com/album';
+const qrel=$('qr');
+if(window.QRCode){try{new QRCode(qrel,{text:ALBUM,width:240,height:240,colorDark:'#18231f',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){qrel.textContent='QR'}}
+dl$.then(dl=>{if(!dl&&!STAND)return;const b=$('qrdl');b.hidden=false;b.onclick=async()=>{const c=qrel.querySelector('canvas');if(!c)return;c.toBlob(async bl=>{if(!dl){localSave('svatba-album-qr.png',bl);return}try{await dl.save({filename:'svatba-album-qr.png',data:bl})}catch(e){}},'image/png')}});
+
+/* Pro vás: přehled */
+const sum=(a,k)=>a.reduce((s,x)=>s+(+x[k]||0),0);
+const bottles=(x,per)=>Math.ceil(x*1.1/per);
+function dash(){
+const yes=RESP.filter(r=>r.att==='ano'),no=RESP.filter(r=>r.att==='ne');
+const answered=new Set(RESP.map(r=>norm(r.n)));
+const pend=INV.filter(i=>!answered.has(norm(i.n)));
+const A=sum(yes,'a'),K=sum(yes,'k');
+$('kpi').innerHTML=[[A,'dospělých přijede'],[K,pl(K,'dítě','děti','dětí')],[no.length,'nepřijede'],[pend.length,'bez odpovědi'],[yes.filter(r=>r.acc&&r.acc!=='ne').length,'chce ubytování']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+const cnt={};for(const r of yes)for(const d of r.dr||[])cnt[d]=(cnt[d]||0)+(r.a||1);
+const mx=Math.max(1,...Object.values(cnt));
+$('dbars').innerHTML=Object.keys(DR).map(k=>`<div class="bar"><span>${DR[k]}</span><i class="${SPIR.includes(k)?'sp':''}" style="width:${((cnt[k]||0)/mx*100).toFixed(0)}%"></i><b>${cnt[k]||0}</b></div>`).join('')+'<p class="note" style="margin-top:6px">Počet lidí, kteří si to zaškrtli (počítáno na dospělé v odpovědi).</p>';
+const favs=yes.map(r=>r.fav).filter(Boolean);const hk=yes.filter(r=>r.hk);$('favs').textContent=(favs.length?favs.join(', '):'Zatím nikdo.')+` · Vodní dýmku chce ${hk.length} ${pl(hk.length,'host','hosté','hostů')}`+(hk.length?` (${hk.map(r=>r.n).join(', ')})`:'')+'.';
+const c=k=>cnt[k]||0;
+const sp=yes.reduce((s,r)=>{const n=(r.dr||[]).filter(d=>SPIR.includes(d));n.forEach(d=>s[d]=(s[d]||0)+(r.a||1)*6*0.04/n.length);return s},{});
+const rows=[['Víno',bottles(c('vino')*.5,1),'lahví 0,75 l'],['Prosecco',bottles(c('prosecco')*.5+A/6+c('aperol')*3*.09/.75,1),'lahví 0,75 l (vč. přípitku a spritzů)'],['Aperol',bottles(c('aperol')*3*.06,.7),'lahví 0,7 l'],['Pivo',Math.ceil(c('pivo')*2*1.1),'litrů (sud 30 l nebo 50 l)'],...SPIR.filter(k=>sp[k]).map(k=>[DR[k],bottles(sp[k],.7),'lahví 0,7 l'])];
+$('buy').innerHTML='<tr><th>Druh</th><th style="text-align:right">Množství</th><th>Jednotka</th></tr>'+rows.map(([a,b,u])=>`<tr><td>${a}</td><td class="n">${b}</td><td>${u}</td></tr>`).join('');
+const di=yes.filter(r=>r.diet);$('diets').innerHTML=di.length?di.map(r=>`<li>${h2(r.diet)} <small>(${h2(r.n)})</small></li>`).join(''):'<li>Nikdo nic nehlásí.</li>';
+$('pending').innerHTML=pend.length?pend.map(i=>`<li>${h2(i.n)} <small>${h2(i.ph)}</small></li>`).join(''):'<li>Odpověděli všichni.</li>';
+$('remtxt').textContent='Ahoj, moc se těšíme na naši svatbu 28. 9. 2027 v Trojhousu. Dej nám prosím do 30. 6. vědět, jestli přijedeš, stačí vyplnit formulář na našem svatebním webu. Díky!';
+const off=yes.filter(r=>r.ride==='nabizim'),req=yes.filter(r=>r.ride==='hledam');
+$('rides').innerHTML=`<p class="sub">Nabízí místa</p><ul class="lst">${off.map(r=>`<li>${h2(r.n)}, ${h2(r.from||'?')}, ${h2(r.seats)} ${pl(+r.seats,'místo','místa','míst')}</li>`).join('')||'<li>Nikdo</li>'}</ul><p class="sub">Hledá místo</p><ul class="lst">${req.map(r=>{const m=off.find(o=>o.from&&r.from&&norm(o.from)===norm(r.from));return`<li>${h2(r.n)}, ${h2(r.from||'?')}${m?` <small>(může jet s: ${h2(m.n)})</small>`:''}</li>`}).join('')||'<li>Nikdo</li>'}</ul>`;
+const so=yes.filter(r=>r.song);$('songs').innerHTML=so.length?so.map(r=>`<li>${h2(r.song)} <small>(${h2(r.n)})</small></li>`).join(''):'<li>Zatím nic.</li>';
+const ac=yes.filter(r=>r.acc&&r.acc!=='ne'),kd=yes.filter(r=>r.k>0);
+$('accs').innerHTML=`<p class="sub">Ubytování</p><ul class="lst">${ac.map(r=>`<li>${h2(r.n)}: ${h2(r.a+r.k)} os., ${h2(r.acc)}</li>`).join('')||'<li>Nikdo</li>'}</ul><p class="sub">Děti</p><ul class="lst">${kd.map(r=>`<li>${h2(r.n)}: ${h2(r.k)} ${h2(r.ka?'('+r.ka+')':'')}</li>`).join('')||'<li>Žádné</li>'}</ul>`;
+}
+dash();
+$('remcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('remtxt').textContent);$('remst').textContent='Zkopírováno.'}catch(e){$('remst').textContent='Kopírování nejde, označ text ručně.'}};
+const csvq=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+dl$.then(dl=>{if(!dl)return;const b=$('csv');b.hidden=false;b.onclick=async()=>{const head=['Jméno','Účast','Dospělí','Děti','Věk dětí','Strava','Ubytování','Pití','Oblíbený drink','Vodní dýmka','Spolujízda','Odkud','Míst','Písnička','E-mail','Vzkaz'];
+const lines=[head,...RESP.map(r=>[r.n,r.att,r.a,r.k,r.ka,r.diet,r.acc,(r.dr||[]).map(d=>DR[d]).join(', '),r.fav,r.hk?'ano':'',r.ride,r.from,r.seats,r.song,r.email,r.msg])].map(l=>l.map(csvq).join(';'));
+try{await dl.save({filename:'svatba-odpovedi.csv',data:new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'})})}catch(e){}}});
+
+const gal=document.getElementById('gal'),galnote=document.getElementById('galnote'),up=document.getElementById('up'),pick=document.getElementById('pick'),upst=document.getElementById('upst');
+let canDel=false,photos=null;
+const openLb=src=>{const d=document.createElement('div');d.className='lb';const i=document.createElement('img');i.src=src;i.alt='Fotka ze svatby';d.append(i);d.onclick=()=>d.remove();document.addEventListener('keydown',function k(e){if(e.key==='Escape'){d.remove();document.removeEventListener('keydown',k)}});document.body.append(d)};
+const render=docs=>{if(!docs.length){galnote.hidden=false;return}galnote.hidden=true;gal.replaceChildren(...docs.map(d=>{const v=d.data()||{};const fig=document.createElement('figure');const id=String(v.asset||'');if(!/^[0-9a-f]{32}$/.test(id))return fig;const img=document.createElement('img');img.loading='lazy';img.alt='Fotka ze svatby';img.src='/_blob/'+id;img.style.cursor='zoom-in';img.onclick=()=>openLb(img.src);fig.append(img);if(canDel){const b=document.createElement('button');b.textContent='Smazat';b.onclick=async()=>{b.disabled=true;try{await d.ref.delete();const a=await claude.use('assets');await a?.delete(id)}catch(e){b.disabled=false;upst.textContent='Smazání se nepovedlo.'}};fig.append(b)}return fig}))};
+(async()=>{
+const db=await window.claude?.use?.('db');
+if(!db)return;
+const user=await claude.use('user');canDel=!!(await user?.can?.('assets.write'));
+photos=db.collection('photos');
+let last=[];
+photos.orderBy('added','desc').onSnapshot(s=>{last=s.docs;render(last)},()=>{});
+const assets=await claude.use('assets');
+if(!assets)return;
+up.hidden=false;
+pick.addEventListener('change',async()=>{const fs=[...pick.files];let n=0;for(const file of fs){upst.textContent=`Nahrávám ${n+1} z ${fs.length}…`;try{const r=await assets.upload(file);await photos.add({asset:r.id,added:Date.now()});n++}catch(e){upst.textContent='Nahrání se nepovedlo: '+(e?.code||'chyba');return}}upst.textContent=`Nahráno ${n} ${pl(n,'fotka','fotky','fotek')}.`;pick.value=''});
+})();
+}
+</script>
+
+</body>
+</html>
