@@ -188,7 +188,7 @@ footer .logo{width:130px;color:#f4f0ec}
 </style>
 
 <nav><ul>
-<li><a href="#program">Program</a></li><li><a href="#misto">Místo</a></li><li><a href="#ubytovani">Ubytování</a></li><li><a href="#info">Dress code a dary</a></li><li><a href="#galerie">Fotky</a></li><li><a class="rs" href="#rsvp">Přijdete?</a></li>
+<li><a href="#misto">Místo</a></li><li><a href="#ubytovani">Ubytování</a></li><li><a href="#info">Dress code a dary</a></li><li><a href="#galerie">Fotky</a></li><li><a class="rs" href="#rsvp">Přijdete?</a></li>
 </ul></nav>
 
 <header class="hero">
@@ -240,24 +240,12 @@ footer .logo{width:130px;color:#f4f0ec}
 </header>
 
 <section class="band quick" aria-label="Ve zkratce"><div class="wrap qgrid">
-<div><span>Kdy</span><b>úterý 28. 9. 2027</b><small>obřad ve 14:00, příjezd od 13:00</small></div>
+<div><span>Kdy</span><b>úterý 28. 9. 2027</b><small>program doplníme</small></div>
 <div><span>Kde</span><b>Trojhouse, Trojanovice</b><small><a href="#misto">jak se tam dostat</a></small></div>
 <div><span>Oblečení</span><b>Slavnostně a barevně</b><small><a href="#info">barvy svatby</a></small></div>
 </div></section>
 
-<section class="band t-lilac" id="program"><div class="wrap two">
-<div><h2>Program dne</h2><p>28. září je státní svátek, takže máte volno.</p><p class="note">Časy jsou zatím orientační.</p></div>
-<ol class="sched">
-<li><time>13:00</time><div><b>Příjezd hostů a welcome drink</b></div></li>
-<li><time>14:00</time><div><b>Obřad</b><span>Venku, za deště uvnitř</span></div></li>
-<li><time>14:45</time><div><b>Gratulace a focení</b></div></li>
-<li><time>16:00</time><div><b>Svatební hostina</b></div></li>
-<li><time>18:30</time><div><b>Dort a první tanec</b></div></li>
-<li><time>20:00</time><div><b>Párty do noci</b></div></li>
-</ol>
-</div></section>
-
-<section class="band" id="misto"><div class="wrap two">
+<section class="band t-lilac" id="misto"><div class="wrap two">
 <div>
 <div class="venue"><span class="logo" role="img" aria-label="Logo Trojhouse"></span><h2 style="margin:0">Místo</h2></div>
 <p><b>Trojhouse, Trojanovice</b><br>Beskydy, kousek od Frenštátu pod Radhoštěm.</p>
@@ -402,17 +390,17 @@ const disco=document.getElementById('disco');
 let dz='';for(const [x,y,R] of [[960,120,40],[1290,230,34],[1180,60,22]]){dz+=`<line x1="${x}" y1="0" x2="${x}" y2="${y-R}" stroke="#e9e3f5" stroke-width="2"/><g clip-path="url(#ball${R})"><circle cx="${x}" cy="${y}" r="${R}" fill="url(#mir)"/>`;for(let k=-R;k<R;k+=9)dz+=`<line x1="${x-R}" y1="${y+k}" x2="${x+R}" y2="${y+k}" stroke="#5e5a78" stroke-width="1"/><line x1="${x+k}" y1="${y-R}" x2="${x+k}" y2="${y+R}" stroke="#5e5a78" stroke-width="1"/>`;dz+=`</g><clipPath id="ball${R}"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath><circle cx="${x-R*.35}" cy="${y-R*.35}" r="${R*.18}" fill="#fff" opacity=".9"/>`}
 disco.innerHTML=dz;
 
-const T=new Date('2027-09-28T14:00:00+02:00').getTime();
+const T=new Date('2027-09-28T00:00:00+02:00').getTime();
 const cd=document.getElementById('cd');
 const pl=(n,a,b2,c)=>n===1?a:(n>=2&&n<=4?b2:c);
 const tick=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60;
 cd.innerHTML=[[D,pl(D,'den','dny','dní')],[H,pl(H,'hodina','hodiny','hodin')],[M,pl(M,'minuta','minuty','minut')]].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')};
 tick();const iv=setInterval(tick,30000);
 
-const EV={t:'Svatba Terezy a Lukáše',loc:'Trojhouse, Trojanovice',d:'Svatba v Beskydech. Program, místo a potvrzení účasti najdete na svatebním webu.',s:'20270928T130000',e:'20270929T020000'};
-document.getElementById('gcal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:EV.t,dates:EV.s+'/'+EV.e,ctz:'Europe/Prague',location:EV.loc,details:EV.d});
+const EV={t:'Svatba Terezy a Lukáše',loc:'Trojhouse, Trojanovice',d:'Svatba v Beskydech. Podrobnosti a program najdete na svatebním webu.',s:'20270928',e:'20270929'};
+document.getElementById('gcal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:EV.t,dates:EV.s+'/'+EV.e,location:EV.loc,details:EV.d});
 const esc=v=>v.replace(/([,;\\])/g,'\\$1');
-const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//svatba//CZ','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:svatba-20270928@trojhouse','DTSTAMP:20261202T000000Z','DTSTART;TZID=Europe/Prague:'+EV.s,'DTEND;TZID=Europe/Prague:'+EV.e,'SUMMARY:'+esc(EV.t),'LOCATION:'+esc(EV.loc),'DESCRIPTION:'+esc(EV.d),'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:Za týden je svatba','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//svatba//CZ','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:svatba-20270928@trojhouse','DTSTAMP:20261202T000000Z','DTSTART;VALUE=DATE:'+EV.s,'DTEND;VALUE=DATE:'+EV.e,'SUMMARY:'+esc(EV.t),'LOCATION:'+esc(EV.loc),'DESCRIPTION:'+esc(EV.d),'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:Za týden je svatba','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
 const STAND=!window.claude;
 const localSave=(name,blob)=>{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
 const icsb=document.getElementById('ics'),icsst=document.getElementById('icsst');
