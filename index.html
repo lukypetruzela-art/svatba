@@ -31,7 +31,8 @@ a{color:var(--slate)}
 .tint{background:var(--slate2)}
 .ask{display:flex;align-items:center;gap:10px;background:rgba(20,62,76,.82);border-radius:999px;padding:6px 6px 6px 18px}
 .ask b{font:600 24px/1 "Cormorant Garamond",serif}
-#yesb{transition:scale .25s}
+#yesb{transition:left .4s cubic-bezier(.3,1.5,.5,1),top .4s cubic-bezier(.3,1.5,.5,1);touch-action:manipulation}
+#yesb.away{position:absolute;z-index:8;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .nob{background:#fff;color:var(--brown);touch-action:none;transition:left .35s cubic-bezier(.3,1.5,.5,1),top .35s cubic-bezier(.3,1.5,.5,1),transform .3s}
 .nob.away{position:absolute;z-index:8;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .fun{position:absolute;z-index:9;background:#fff;color:var(--brown);font-weight:700;font-size:14px;border-radius:10px;padding:6px 10px;pointer-events:none;animation:pop 1.6s forwards}
@@ -280,7 +281,7 @@ footer .logo{width:130px;color:#f4f0ec}
 </div>
 <div class="cd" id="cd" aria-label="Odpočet do svatby"></div>
 <div class="acts">
-<div class="ask"><b>Přijdete?</b><button type="button" class="btn" id="yesb">Ano!</button><button type="button" class="btn nob" id="nob">Ne</button></div>
+<div class="ask"><b>Přijdete?</b><button type="button" class="btn" id="yesb">Ano!</button></div>
 <details class="cal"><summary class="btn ghost">Uložit datum</summary>
 <div class="calm">
 <button type="button" id="ics" hidden>iPhone, Android, Outlook</button>
@@ -473,29 +474,24 @@ const $=id=>document.getElementById(id);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)hero.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,summary,details,.ask'))return;const H=hero.getBoundingClientRect();for(let i=0;i<12;i++){const d=document.createElement('i');d.className='burst';const a=Math.random()*6.28,v=50+Math.random()*80;d.style.left=(e.clientX-H.left)+'px';d.style.top=(e.clientY-H.top)+'px';d.style.background=C[i%6];d.style.setProperty('--dx',Math.cos(a)*v+'px');d.style.setProperty('--dy',Math.sin(a)*v+'px');hero.append(d);setTimeout(()=>d.remove(),900)}})}
 if(!window.claude){const adm=()=>{const on=location.hash==='#provas';$('provas').hidden=!on;$('adminlink').hidden=true;if(on)$('provas').scrollIntoView()};adm();addEventListener('hashchange',adm)}
 {
-const hero=document.querySelector('.hero'),nob=$('nob'),yesb=$('yesb');
-const LINES=['Ne','Určitě?','Fakt ne?','Chyť mě!','Nejde to','Zkus Ano','Ne-e','Vzdej to'];
-const QUIPS=['Tudy ne!','Skoro!','Ani náhodou','Ještě jednou?','Ano je hned vedle','Hihi'];
-let tries=0;
+const hero=document.querySelector('.hero'),yesb=$('yesb');
+const LABEL=['Ano!','Tady jsem!','Ještě jednou!'];
+const QUIPS=['Chyť mě!','Skoro!'];
+let clicks=0;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const dodge=e=>{if(e){e.preventDefault();e.stopPropagation()}tries++;
-const H=hero.getBoundingClientRect();
-if(!nob.classList.contains('away')){const b=nob.getBoundingClientRect();nob.classList.add('away');nob.style.left=(b.left-H.left)+'px';nob.style.top=(b.top-H.top)+'px';nob.offsetWidth}
-const w=nob.offsetWidth,h=nob.offsetHeight;
-const x=16+Math.random()*Math.max(0,H.width-w-32),y=70+Math.random()*Math.max(0,H.height-h-200);
-nob.style.left=x+'px';nob.style.top=y+'px';
-nob.textContent=LINES[Math.min(tries,LINES.length-1)];
-nob.style.transform=`scale(${Math.max(.55,1-tries*.06)})`;
-yesb.style.scale=String(Math.min(1.5,1+tries*.07));
-if(!RM){const q=document.createElement('div');q.className='fun';q.textContent=QUIPS[tries%QUIPS.length];q.style.left=Math.min(x,H.width-160)+'px';q.style.top=Math.max(8,y-38)+'px';hero.append(q);setTimeout(()=>q.remove(),1700)}};
-nob.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge()});
-nob.addEventListener('pointerdown',dodge);
-nob.addEventListener('click',e=>e.preventDefault());
-nob.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')dodge(e)});
-yesb.addEventListener('click',()=>{
-if(!RM){const C=['#1d647b','#cd286e','#f4772b','#f1be3d','#879041','#b59cde'];for(let i=0;i<70;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=C[i%6];c.style.animationDelay=Math.random()*.6+'s';c.style.animationDuration=(1.8+Math.random()*1.4)+'s';document.body.append(c);setTimeout(()=>c.remove(),4000)}}
+const hop=()=>{const H=hero.getBoundingClientRect();
+if(!yesb.classList.contains('away')){const b=yesb.getBoundingClientRect();hero.append(yesb);yesb.classList.add('away');yesb.style.left=(b.left-H.left)+'px';yesb.style.top=(b.top-H.top)+'px';yesb.offsetWidth}
+const w=yesb.offsetWidth+40,h=yesb.offsetHeight;const cur=parseFloat(yesb.style.left)||0;let x;
+do{x=16+Math.random()*Math.max(0,H.width-w-32)}while(Math.abs(x-cur)<H.width*.25&&H.width>300);
+const y=90+Math.random()*Math.max(0,H.height-h-260);
+yesb.style.left=x+'px';yesb.style.top=y+'px';
+const q=document.createElement('div');q.className='fun';q.textContent=QUIPS[clicks-1]||'Hop!';q.style.left=Math.min(x,H.width-140)+'px';q.style.top=Math.max(8,y-40)+'px';hero.append(q);setTimeout(()=>q.remove(),1700)};
+yesb.addEventListener('click',e=>{e.preventDefault();clicks++;
+if(clicks<3){yesb.textContent=LABEL[clicks];hop();return}
+yesb.classList.remove('away');yesb.style.left=yesb.style.top='';document.querySelector('.ask').append(yesb);yesb.textContent='Ano!';clicks=0;
+if(!RM){const C=['#1d647b','#cd286e','#f4772b','#f1be3d','#879041','#b59cde'];for(let i=0;i<80;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=C[i%6];c.style.animationDelay=Math.random()*.6+'s';c.style.animationDuration=(1.8+Math.random()*1.4)+'s';document.body.append(c);setTimeout(()=>c.remove(),4000)}}
 const a=document.querySelector('[name=att][value=ano]');if(a){a.checked=true;a.dispatchEvent(new Event('change',{bubbles:true}))}
-setTimeout(()=>{$('rsvp').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>{try{$('name').focus({preventScroll:true})}catch(e){}},700)},RM?0:600)});
+setTimeout(()=>{$('rsvp').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>{try{$('name').focus({preventScroll:true})}catch(e){}},700)},RM?300:1100)});
 }
 const h2=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DR={vino:'Víno',prosecco:'Prosecco',aperol:'Aperol spritz',pivo:'Pivo',slivovice:'Slivovice',rum:'Rum',whiskey:'Whiskey',gin:'Gin',jine:'Jiný tvrdý'};
