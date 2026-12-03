@@ -348,12 +348,13 @@ footer .logo{width:130px;color:#f4f0ec}
 <div>
 <h2>Počasí</h2>
 <div class="fc" id="fc"><div class="fcic" id="fcic"></div><div><b id="fct">Předpověď na 28. 9. 2027</b><p id="fcd" class="m">Zobrazí se tady zhruba dva týdny před svatbou.</p></div></div>
-<p id="wxsum" style="margin-top:16px">Konec září v Beskydech: přes den bývá příjemně, večer se ochladí. Vezměte si něco teplého.</p>
+<div class="kpi" id="wxkpi"></div>
+<p id="wxsum" style="margin-top:4px">Konec září v Beskydech: přes den bývá příjemně, večer se ochladí. Vezměte si něco teplého.</p>
 </div>
 <div>
 <p class="sub" style="margin-top:0">Jak bylo 28. září v posledních letech</p>
 <div id="wxhist" class="wxh"><p class="note">Načítám data o počasí…</p></div>
-<p class="note" style="margin-top:8px">Teplota přes den (nejnižší až nejvyšší) a srážky v Trojanovicích. Zdroj: <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+<p class="note" style="margin-top:8px">Noční a denní teplota (barevný pruh) a srážky v Trojanovicích. Průměry zahrnují i dny kolem 28. září (±7 dní), aby je jeden výjimečný rok nezkresloval. Zdroj: <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
 </div>
 </div></section>
 
@@ -590,20 +591,31 @@ const IC=(c,z=30)=>{const sun='<circle cx="13" cy="13" r="6" fill="#f1be3d"/><g 
 let b=c===0?sun:c<=2?sun+cl(8,26,'#d9dde6'):c===3?cl(6,22,'#b7bfcc'):c<=48?'<g stroke="#b7bfcc" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h20M3 17h24M6 22h18"/></g>':c<=67||(c>=80&&c<=82)?cl(6,18,'#b7bfcc')+'<g stroke="#1d647b" stroke-width="2" stroke-linecap="round"><path d="M10 22l-2 5M16 22l-2 5M22 22l-2 5"/></g>':c<=77?cl(6,18,'#b7bfcc')+'<g fill="#9fc3d1"><circle cx="10" cy="25" r="1.6"/><circle cx="16" cy="27" r="1.6"/><circle cx="22" cy="25" r="1.6"/></g>':cl(6,18,'#8d93a3')+'<path d="M16 19l-4 6h4l-2 5 6-8h-4l2-3z" fill="#f4772b"/>';
 return `<svg width="${z}" height="${z}" viewBox="0 0 30 30" aria-hidden="true">${b}</svg>`};
 const q=o=>Object.entries(o).map(([k,v])=>k+'='+v).join('&');
-const one=(base,d)=>fetch(base+'?'+q({latitude:LAT,longitude:LON,start_date:d,end_date:d,daily:'temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code',timezone:'Europe%2FPrague'})).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const D=j.daily;return{d,mx:D.temperature_2m_max[0],mn:D.temperature_2m_min[0],pr:D.precipitation_sum[0],c:D.weather_code[0]}});
-const hist=$('wxhist');const now=new Date().getFullYear();const yrs=[];for(let y=now-10;y<now;y++)yrs.push(y);
-const draw=rows=>{rows=rows.filter(r=>r&&r.mx!=null);if(!rows.length)throw 0;
-const lo=Math.floor(Math.min(...rows.map(r=>r.mn))/5)*5,hi=Math.ceil(Math.max(...rows.map(r=>r.mx))/5)*5,sp=Math.max(1,hi-lo),P=v=>((v-lo)/sp*100).toFixed(1);
-hist.innerHTML=rows.slice().reverse().map(r=>`<div class="wr" title="${NM(r.c)}"><span class="yr">${r.d.slice(0,4)}</span><span class="wi">${IC(r.c,26)}</span><div class="tr"><i class="tb" style="left:${P(r.mn)}%;width:${(P(r.mx)-P(r.mn)).toFixed(1)}%"></i><span class="tl" style="right:calc(${(100-P(r.mn)).toFixed(1)}% + 4px)">${Math.round(r.mn)}°</span><span class="tl" style="left:calc(${P(r.mx)}% + 4px)">${Math.round(r.mx)}°</span></div><span class="rn ${r.pr<0.5?'dry':''}">${r.pr<0.5?'sucho':(Math.round(r.pr*10)/10).toString().replace('.',',')+' mm'}</span></div>`).join('');
-const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;const wet=rows.filter(r=>r.pr>=1).length;
-$('wxsum').textContent=`Za posledních ${rows.length} let bylo 28. září přes den v průměru ${Math.round(avg(rows.map(r=>r.mx)))} °C a v noci ${Math.round(avg(rows.map(r=>r.mn)))} °C. Pršelo ${wet}× z ${rows.length}. Večer si vezměte něco teplého.`};
-let cached=null;try{const c=JSON.parse(localStorage.getItem('wx28')||'null');if(c&&c.y===now)cached=c.rows}catch(e){}
-(cached?Promise.resolve(cached):Promise.all(yrs.map(y=>one('https://archive-api.open-meteo.com/v1/archive',y+'-09-28').catch(()=>null))).then(rows=>{if(rows.filter(Boolean).length>=5){try{localStorage.setItem('wx28',JSON.stringify({y:now,rows}))}catch(e){}}return rows}))
+const J=(base,p)=>fetch(base+'?'+q(Object.assign({latitude:LAT,longitude:LON,timezone:'Europe%2FPrague'},p))).then(r=>{if(!r.ok)throw 0;return r.json()});
+const DV='temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code,sunshine_duration,wind_gusts_10m_max';
+const rowsOf=j=>{const D=j.daily;return D.time.map((t,i)=>({d:t,mx:D.temperature_2m_max[i],mn:D.temperature_2m_min[i],pr:D.precipitation_sum[i],c:D.weather_code[i],su:D.sunshine_duration[i],wg:D.wind_gusts_10m_max[i]}))};
+const hist=$('wxhist'),kp=$('wxkpi');
+const nowD=new Date();const lastY=nowD>=new Date(nowD.getFullYear()+'-09-29T00:00:00')?nowD.getFullYear():nowD.getFullYear()-1;
+const yrs=[];for(let y=2010;y<=lastY;y++)yrs.push(y);
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const f1=v=>(Math.round(v*10)/10).toString().replace('.',',');
+const draw=years=>{
+const ex=years.map(Y=>(Y.days.find(r=>r.d===Y.y+'-09-28'))).filter(r=>r&&r.mx!=null);
+const win=years.flatMap(Y=>Y.days.filter(r=>r.mx!=null));
+if(!ex.length||!win.length)throw 0;
+const lo=Math.floor(Math.min(...ex.map(r=>r.mn))/5)*5,hi=Math.ceil(Math.max(...ex.map(r=>r.mx))/5)*5,sp=Math.max(1,hi-lo),P=v=>((v-lo)/sp*100).toFixed(1);
+hist.innerHTML=ex.slice().reverse().map(r=>`<div class="wr" title="${NM(r.c)}"><span class="yr">${r.d.slice(0,4)}</span><span class="wi">${IC(r.c,26)}</span><div class="tr"><i class="tb" style="left:${P(r.mn)}%;width:${(P(r.mx)-P(r.mn)).toFixed(1)}%"></i><span class="tl" style="right:calc(${(100-P(r.mn)).toFixed(1)}% + 4px)">${Math.round(r.mn)}°</span><span class="tl" style="left:calc(${P(r.mx)}% + 4px)">${Math.round(r.mx)}°</span></div><span class="rn ${r.pr<0.5?'dry':''}">${r.pr<0.5?'sucho':f1(r.pr)+' mm'}</span></div>`).join('');
+const wetEx=ex.filter(r=>r.pr>=1).length,wetWin=Math.round(win.filter(r=>r.pr>=1).length/win.length*100);
+const hot=ex.reduce((a,b)=>b.mx>a.mx?b:a),cold=ex.reduce((a,b)=>b.mx<a.mx?b:a),coldN=ex.reduce((a,b)=>b.mn<a.mn?b:a);
+kp.innerHTML=[[Math.round(avg(win.map(r=>r.mx)))+'°','přes den'],[Math.round(avg(win.map(r=>r.mn)))+'°','v noci'],[wetWin+' %','dní s deštěm'],[f1(avg(win.map(r=>r.su/3600)))+' h','slunce za den'],[wetEx+'/'+ex.length,'28. 9. pršelo']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+$('wxsum').textContent=`Od ${ex[0].d.slice(0,4)} do ${ex[ex.length-1].d.slice(0,4)} (${ex.length} let) bylo 28. září přes den v průměru ${Math.round(avg(ex.map(r=>r.mx)))} °C a v noci ${Math.round(avg(ex.map(r=>r.mn)))} °C. Nejtepleji bylo ${Math.round(hot.mx)} °C (${hot.d.slice(0,4)}), nejchladněji přes den jen ${Math.round(cold.mx)} °C (${cold.d.slice(0,4)}) a nejstudenější noc měla ${Math.round(coldN.mn)} °C (${coldN.d.slice(0,4)}). Pršelo ${wetEx}× z ${ex.length}. Průměry nahoře počítají s dny 21. 9. až 5. 10. Večer si vezměte něco teplého.`};
+let cached=null;try{const c=JSON.parse(localStorage.getItem('wx28v2')||'null');if(c&&c.last===lastY)cached=c.years}catch(e){}
+(cached?Promise.resolve(cached):Promise.all(yrs.map(y=>J('https://archive-api.open-meteo.com/v1/archive',{start_date:y+'-09-21',end_date:y+'-10-05',daily:DV}).then(j=>({y,days:rowsOf(j)})).catch(()=>null))).then(a=>{const years=a.filter(Boolean);if(years.length>=yrs.length-2){try{localStorage.setItem('wx28v2',JSON.stringify({last:lastY,years}))}catch(e){}}return years}))
 .then(draw).catch(()=>{hist.innerHTML='<p class="note">Data o počasí se teď nepodařilo načíst.</p>'});
 const days=(new Date(WD+'T12:00:00+02:00')-Date.now())/864e5;
 $('fcic').innerHTML=IC(2,46);
 if(days<0){$('fcd').textContent='Svatba už proběhla.'}
-else if(days<=15){one('https://api.open-meteo.com/v1/forecast',WD).then(f=>{$('fcic').innerHTML=IC(f.c,46);$('fct').textContent=`Předpověď: ${NM(f.c).toLowerCase()}, ${Math.round(f.mn)} až ${Math.round(f.mx)} °C`;$('fcd').textContent=f.pr>=0.5?`Srážky asi ${(Math.round(f.pr*10)/10).toString().replace('.',',')} mm. Vezměte deštník.`:'Bez deště, aspoň podle předpovědi.'}).catch(()=>{$('fcd').textContent='Předpověď se teď nepodařilo načíst.'})}
+else if(days<=15){J('https://api.open-meteo.com/v1/forecast',{start_date:WD,end_date:WD,daily:DV}).then(j=>{const f=rowsOf(j)[0];$('fcic').innerHTML=IC(f.c,46);$('fct').textContent=`Předpověď: ${NM(f.c).toLowerCase()}, ${Math.round(f.mn)} až ${Math.round(f.mx)} °C`;$('fcd').textContent=f.pr>=0.5?`Srážky asi ${f1(f.pr)} mm. Vezměte deštník.`:'Bez deště, aspoň podle předpovědi.'}).catch(()=>{$('fcd').textContent='Předpověď se teď nepodařilo načíst.'})}
 else{$('fcd').textContent=`Zobrazí se tady zhruba dva týdny před svatbou. Do té doby zbývá ${Math.ceil(days-15)} ${pl(Math.ceil(days-15),'den','dny','dní')}.`}
 }
 /* Pro vás: přehled */
