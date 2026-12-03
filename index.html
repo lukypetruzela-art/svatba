@@ -57,6 +57,17 @@ a{color:var(--slate)}
 .hero .logo{position:absolute;top:clamp(20px,4vw,44px);right:max(5vw,16px);width:clamp(76px,10vw,120px);color:#fff;opacity:.92}
 .venue{display:flex;gap:18px;align-items:center;margin-bottom:12px}
 .venuephoto{margin:0;align-self:start}
+.fc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.fc .m{margin:2px 0 0;color:var(--soft);font-size:15px}
+.fcic svg,.wi svg{display:block}
+.wxh{display:grid;gap:4px}
+.wr{display:grid;grid-template-columns:3em 30px minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px;padding:3px 0}
+.wr .yr{font-variant-numeric:tabular-nums;color:var(--soft)}
+.wr .tr{position:relative;height:22px}
+.wr .tb{position:absolute;top:5px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--petrol),var(--marigold),var(--mandarin))}
+.wr .tl{position:absolute;top:0;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wr .rn{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--petrol)}
+.wr .rn.dry{color:var(--soft)}
 .venuephoto img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px -18px rgba(29,100,123,.55);border:6px solid var(--field)}
 .venuephoto figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .venue .logo{width:96px;color:var(--brown);flex:none}
@@ -261,7 +272,7 @@ footer .logo{width:130px;color:#f4f0ec}
 </style>
 
 <nav><ul>
-<li><a href="#misto">Místo</a></li><li><a href="#ubytovani">Ubytování</a></li><li><a href="#info">Dress code a dary</a></li><li><a href="#galerie">Fotky</a></li><li><a class="rs" href="#rsvp">Přijdete?</a></li>
+<li><a href="#misto">Místo</a></li><li><a href="#pocasi">Počasí</a></li><li><a href="#ubytovani">Ubytování</a></li><li><a href="#info">Dress code a dary</a></li><li><a href="#galerie">Fotky</a></li><li><a class="rs" href="#rsvp">Přijdete?</a></li>
 </ul></nav>
 
 <header class="hero">
@@ -331,6 +342,19 @@ footer .logo{width:130px;color:#f4f0ec}
 </div>
 </div>
 <figure class="venuephoto"><img src="trojhouse.jpg" width="1600" height="1200" loading="lazy" alt="Trojhouse za soumraku: zahrada s bílým stanem, světýlky a prostřenými stoly vedle bílého domu, v pozadí Beskydy"><figcaption>Trojhouse za soumraku.</figcaption></figure>
+</div></section>
+
+<section class="band" id="pocasi"><div class="wrap two">
+<div>
+<h2>Počasí</h2>
+<div class="fc" id="fc"><div class="fcic" id="fcic"></div><div><b id="fct">Předpověď na 28. 9. 2027</b><p id="fcd" class="m">Zobrazí se tady zhruba dva týdny před svatbou.</p></div></div>
+<p id="wxsum" style="margin-top:16px">Konec září v Beskydech: přes den bývá příjemně, večer se ochladí. Vezměte si něco teplého.</p>
+</div>
+<div>
+<p class="sub" style="margin-top:0">Jak bylo 28. září v posledních letech</p>
+<div id="wxhist" class="wxh"><p class="note">Načítám data o počasí…</p></div>
+<p class="note" style="margin-top:8px">Teplota přes den (nejnižší až nejvyšší) a srážky v Trojanovicích. Zdroj: <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+</div>
 </div></section>
 
 <section class="band t-mari" id="ubytovani"><div class="wrap two">
@@ -559,6 +583,29 @@ const qrel=$('qr');
 if(window.QRCode){try{new QRCode(qrel,{text:ALBUM,width:240,height:240,colorDark:'#18231f',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){qrel.textContent='QR'}}
 dl$.then(dl=>{if(!dl&&!STAND)return;const b=$('qrdl');b.hidden=false;b.onclick=async()=>{const c=qrel.querySelector('canvas');if(!c)return;c.toBlob(async bl=>{if(!dl){localSave('svatba-album-qr.png',bl);return}try{await dl.save({filename:'svatba-album-qr.png',data:bl})}catch(e){}},'image/png')}});
 
+/* Počasí: Open-Meteo, Trojanovice */
+{const LAT=49.52,LON=18.23,WD='2027-09-28';
+const NM=c=>c===0?'Jasno':c<=2?'Polojasno':c===3?'Zataženo':c<=48?'Mlha':c<=57?'Mrholení':c<=67?'Déšť':c<=77?'Sníh':c<=82?'Přeháňky':'Bouřky';
+const IC=(c,z=30)=>{const sun='<circle cx="13" cy="13" r="6" fill="#f1be3d"/><g stroke="#f1be3d" stroke-width="2" stroke-linecap="round"><path d="M13 2v3M13 21v3M2 13h3M21 13h3M5 5l2 2M19 19l2 2M5 21l2-2M19 7l2-2"/></g>';const cl=(x,y,f)=>`<path d="M${x} ${y}h14a5 5 0 0 0 0-10 7 7 0 0 0-13-2 5 5 0 0 0-1 12z" fill="${f}"/>`;
+let b=c===0?sun:c<=2?sun+cl(8,26,'#d9dde6'):c===3?cl(6,22,'#b7bfcc'):c<=48?'<g stroke="#b7bfcc" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h20M3 17h24M6 22h18"/></g>':c<=67||(c>=80&&c<=82)?cl(6,18,'#b7bfcc')+'<g stroke="#1d647b" stroke-width="2" stroke-linecap="round"><path d="M10 22l-2 5M16 22l-2 5M22 22l-2 5"/></g>':c<=77?cl(6,18,'#b7bfcc')+'<g fill="#9fc3d1"><circle cx="10" cy="25" r="1.6"/><circle cx="16" cy="27" r="1.6"/><circle cx="22" cy="25" r="1.6"/></g>':cl(6,18,'#8d93a3')+'<path d="M16 19l-4 6h4l-2 5 6-8h-4l2-3z" fill="#f4772b"/>';
+return `<svg width="${z}" height="${z}" viewBox="0 0 30 30" aria-hidden="true">${b}</svg>`};
+const q=o=>Object.entries(o).map(([k,v])=>k+'='+v).join('&');
+const one=(base,d)=>fetch(base+'?'+q({latitude:LAT,longitude:LON,start_date:d,end_date:d,daily:'temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code',timezone:'Europe%2FPrague'})).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const D=j.daily;return{d,mx:D.temperature_2m_max[0],mn:D.temperature_2m_min[0],pr:D.precipitation_sum[0],c:D.weather_code[0]}});
+const hist=$('wxhist');const now=new Date().getFullYear();const yrs=[];for(let y=now-10;y<now;y++)yrs.push(y);
+const draw=rows=>{rows=rows.filter(r=>r&&r.mx!=null);if(!rows.length)throw 0;
+const lo=Math.floor(Math.min(...rows.map(r=>r.mn))/5)*5,hi=Math.ceil(Math.max(...rows.map(r=>r.mx))/5)*5,sp=Math.max(1,hi-lo),P=v=>((v-lo)/sp*100).toFixed(1);
+hist.innerHTML=rows.slice().reverse().map(r=>`<div class="wr" title="${NM(r.c)}"><span class="yr">${r.d.slice(0,4)}</span><span class="wi">${IC(r.c,26)}</span><div class="tr"><i class="tb" style="left:${P(r.mn)}%;width:${(P(r.mx)-P(r.mn)).toFixed(1)}%"></i><span class="tl" style="right:calc(${(100-P(r.mn)).toFixed(1)}% + 4px)">${Math.round(r.mn)}°</span><span class="tl" style="left:calc(${P(r.mx)}% + 4px)">${Math.round(r.mx)}°</span></div><span class="rn ${r.pr<0.5?'dry':''}">${r.pr<0.5?'sucho':(Math.round(r.pr*10)/10).toString().replace('.',',')+' mm'}</span></div>`).join('');
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;const wet=rows.filter(r=>r.pr>=1).length;
+$('wxsum').textContent=`Za posledních ${rows.length} let bylo 28. září přes den v průměru ${Math.round(avg(rows.map(r=>r.mx)))} °C a v noci ${Math.round(avg(rows.map(r=>r.mn)))} °C. Pršelo ${wet}× z ${rows.length}. Večer si vezměte něco teplého.`};
+let cached=null;try{const c=JSON.parse(localStorage.getItem('wx28')||'null');if(c&&c.y===now)cached=c.rows}catch(e){}
+(cached?Promise.resolve(cached):Promise.all(yrs.map(y=>one('https://archive-api.open-meteo.com/v1/archive',y+'-09-28').catch(()=>null))).then(rows=>{if(rows.filter(Boolean).length>=5){try{localStorage.setItem('wx28',JSON.stringify({y:now,rows}))}catch(e){}}return rows}))
+.then(draw).catch(()=>{hist.innerHTML='<p class="note">Data o počasí se teď nepodařilo načíst.</p>'});
+const days=(new Date(WD+'T12:00:00+02:00')-Date.now())/864e5;
+$('fcic').innerHTML=IC(2,46);
+if(days<0){$('fcd').textContent='Svatba už proběhla.'}
+else if(days<=15){one('https://api.open-meteo.com/v1/forecast',WD).then(f=>{$('fcic').innerHTML=IC(f.c,46);$('fct').textContent=`Předpověď: ${NM(f.c).toLowerCase()}, ${Math.round(f.mn)} až ${Math.round(f.mx)} °C`;$('fcd').textContent=f.pr>=0.5?`Srážky asi ${(Math.round(f.pr*10)/10).toString().replace('.',',')} mm. Vezměte deštník.`:'Bez deště, aspoň podle předpovědi.'}).catch(()=>{$('fcd').textContent='Předpověď se teď nepodařilo načíst.'})}
+else{$('fcd').textContent=`Zobrazí se tady zhruba dva týdny před svatbou. Do té doby zbývá ${Math.ceil(days-15)} ${pl(Math.ceil(days-15),'den','dny','dní')}.`}
+}
 /* Pro vás: přehled */
 const sum=(a,k)=>a.reduce((s,x)=>s+(+x[k]||0),0);
 const bottles=(x,per)=>Math.ceil(x*1.1/per);
