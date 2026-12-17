@@ -51,6 +51,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .field button:disabled{opacity:.6;cursor:wait}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .msg{min-height:1.3em;margin-top:8px;font-size:.92rem}.msg.err{color:var(--guava)}
+.fine{margin-top:4px;font-size:.74rem;opacity:.6}
 .note.done .field{display:none}.note.done .msg{font-family:var(--serif);font-style:italic;font-size:1.25rem}
 :focus-visible{outline:2px solid var(--tang);outline-offset:4px}.field input:focus-visible{outline:0}
 @media(max-width:820px){
@@ -75,52 +76,61 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 <section class="note rise" id="notify" aria-labelledby="nh" hidden>
     <h2 id="nh">To nejlepší teprve přijde.</h2>
     <p>Nechte nám svůj e-mail. Až budeme mít další informace, ozveme se.</p>
-    <form id="nf" novalidate>
+    <form id="nf" method="POST" novalidate>
       <div class="field">
         <label for="em" class="hp">E-mail</label>
-        <input id="em" name="email" type="email" inputmode="email" autocomplete="email" placeholder="váš@email.cz" maxlength="254" required>
+        <input id="em" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="váš@email.cz" maxlength="254" required>
         <button type="submit">Dejte mi vědět</button>
       </div>
-      <div class="hp" aria-hidden="true"><label for="web">Web</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
+      <div class="hp" aria-hidden="true"><label for="web">Nevyplňujte</label><input id="web" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="locale" value="cs"><input type="hidden" name="html_type" value="simple">
       <p class="msg" id="nm" role="status" aria-live="polite"></p>
+      <p class="fine">E-mail použijeme pouze pro informace o naší svatbě.</p>
     </form>
   </section>
 </main>
 <script>
-/* Adresa nasazeného Google Apps Scriptu (viz apps-script/notify.gs). Dokud je prázdná, formulář se veřejně nezobrazí. */
-const NOTIFY_ENDPOINT = "";
+/* Brevo: adresa z atributu action vygenerovaného HTML formuláře (https://….sibforms.com/serve/…).
+   Seznam „Svatba 2027“ a double opt-in se nastavují v Brevo u formuláře. Žádný API klíč sem nepatří.
+   Dokud je prázdná, formulář se veřejně nezobrazí (náhled: ?preview). */
+const BREVO_ACTION = "";
 
 (() => {
   const box = document.getElementById('notify');
   const preview = new URLSearchParams(location.search).has('preview');
-  if (!NOTIFY_ENDPOINT && !preview) return;
+  if (!BREVO_ACTION && !preview) return;
   box.hidden = false;
   const f = document.getElementById('nf'), em = document.getElementById('em'), hp = document.getElementById('web'),
         msg = document.getElementById('nm'), btn = f.querySelector('button'), t0 = Date.now();
+  const OK = 'Děkujeme! Potvrďte svůj e-mail a až bude čas, dáme vám vědět.';
   const RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const say = (t, err) => { msg.textContent = t; msg.className = 'msg' + (err ? ' err' : ''); };
-  const done = t => { box.classList.add('done'); say(t); };
-  if (localStorage.getItem('stdNotify')) done('Děkujeme, máme vás v seznamu.');
+  const done = () => { box.classList.add('done'); say(OK); };
+  if (BREVO_ACTION) f.action = BREVO_ACTION;
+  em.addEventListener('input', () => { if (msg.classList.contains('err')) say(''); });
   f.addEventListener('submit', async e => {
     e.preventDefault();
-    const email = em.value.trim().toLowerCase();
-    if (!RE.test(email) || email.length > 254) { say('Zkontrolujte prosím e-mailovou adresu.', 1); em.focus(); return; }
-    if (hp.value || Date.now() - t0 < 2500) { done('Děkujeme, ozveme se.'); return; }
-    if (!NOTIFY_ENDPOINT) { say('Náhled: ukládání zatím není napojené.', 1); return; }
-    btn.disabled = true; say('Ukládám…');
+    if (btn.disabled) return;
+    em.value = em.value.trim();
+    if (!em.value) { say('Vyplňte prosím svůj e-mail.', 1); em.focus(); return; }
+    if (em.value.length > 254 || !RE.test(em.value)) { say('Tohle nevypadá jako platný e-mail. Zkontrolujte ho prosím.', 1); em.focus(); return; }
+    if (hp.value || Date.now() - t0 < 2500) { done(); return; }            // bot: tváříme se, že prošlo
+    if (!BREVO_ACTION) { say('Náhled: formulář zatím není napojený na Brevo.', 1); return; }
+    btn.disabled = true; say('Odesílám…');
+    const data = new FormData(f);
     try {
-      const r = await fetch(NOTIFY_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ email, web: hp.value, t: Date.now() - t0 }) });
-      const j = await r.json();
-      if (!j.ok) throw new Error(j.error || 'x');
-      localStorage.setItem('stdNotify', '1');
-      done(j.dup ? 'Tenhle e-mail už u nás máme. Ozveme se.' : 'Děkujeme. Ozveme se, až bude co říct.');
-    } catch (err) {
-      say(err.message === 'invalid' ? 'Zkontrolujte prosím e-mailovou adresu.' : 'Nepodařilo se uložit. Zkuste to prosím znovu.', 1);
+      let r;
+      try { r = await fetch(BREVO_ACTION, { method: 'POST', body: data }); }
+      catch (_) { await fetch(BREVO_ACTION, { method: 'POST', body: data, mode: 'no-cors' }); done(); return; }
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.success !== false) { done(); return; }
+      say(/mail/i.test(JSON.stringify(j.errors || '')) ? 'Tohle nevypadá jako platný e-mail. Zkontrolujte ho prosím.'
+                                                       : 'Odeslání se nepovedlo. Zkuste to prosím za chvíli znovu.', 1);
+    } catch (_) {
+      say('Odeslání se nepovedlo. Zkontrolujte připojení a zkuste to znovu.', 1);
     } finally { btn.disabled = false; }
   });
 })();
-
 </script>
 </body>
 </html>

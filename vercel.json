@@ -1,8 +1,7 @@
 {
   "redirects": [
     { "source": "/web", "destination": "/", "permanent": false },
-    { "source": "/web/:path*", "destination": "/", "permanent": false },
-    { "source": "/apps-script/:path*", "destination": "/", "permanent": false }
+    { "source": "/web/:path*", "destination": "/", "permanent": false }
   ],
   "headers": [
     { "source": "/tereza-lukas.ics", "headers": [
