@@ -1,12 +1,29 @@
 {
   "redirects": [
-    { "source": "/web", "destination": "/", "permanent": false },
-    { "source": "/web/:path*", "destination": "/", "permanent": false }
+    {
+      "source": "/web",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/web/:path*",
+      "destination": "/",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/tereza-lukas.ics", "headers": [
-      { "key": "Content-Type", "value": "text/calendar; charset=utf-8" },
-      { "key": "Content-Disposition", "value": "attachment; filename=\"tereza-lukas.ics\"" }
-    ] }
+    {
+      "source": "/tereza-lukas.ics",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/calendar; charset=utf-8"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"tereza-lukas.ics\""
+        }
+      ]
+    }
   ]
 }
