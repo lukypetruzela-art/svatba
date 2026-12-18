@@ -8,6 +8,13 @@
 const SHEET = 'Notifikace';
 // Kód pozvánky → jméno. V repozitáři prázdné; vyplněná verze je jen ve vašem Apps Scriptu.
 const POZVANKY = {};
+// Kód pozvánky → oslovení na webu („Pro …“). V repozitáři prázdné.
+const OSLOVENI = {};
+
+function doGet(e) {
+  const kod = String((e && e.parameter && e.parameter.p) || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16);
+  return out({ ok: true, pro: OSLOVENI[kod] || '' });
+}
 const RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function doPost(e) {
