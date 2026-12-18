@@ -9,6 +9,11 @@
       "source": "/web/:path*",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/apps-script/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [
