@@ -6,6 +6,8 @@
  * 4) Adresu webové aplikace (…/exec) vložte do index.html do SHEET_ENDPOINT.
  */
 const SHEET = 'Notifikace';
+// Kód pozvánky → jméno. V repozitáři prázdné; vyplněná verze je jen ve vašem Apps Scriptu.
+const POZVANKY = {};
 const RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function doPost(e) {
@@ -25,11 +27,12 @@ function doPost(e) {
     try {
       const ss = SpreadsheetApp.getActive();
       const sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);
-      if (sh.getLastRow() === 0) sh.appendRow(['E-mail', 'Přihlášeno']);
+      if (sh.getLastRow() === 0) sh.appendRow(['E-mail', 'Přihlášeno', 'Pozvánka', 'Kód']);
       const last = sh.getLastRow();
       const have = last > 1 ? sh.getRange(2, 1, last - 1, 1).getValues().flat() : [];
       if (have.indexOf(email) !== -1) return out({ ok: true, dup: true });
-      sh.appendRow([email, new Date()]);
+      const kod = String(d.p || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16);
+      sh.appendRow([email, new Date(), POZVANKY[kod] || (kod ? '?' : ''), kod]);
     } finally { lock.releaseLock(); }
     return out({ ok: true });
   } catch (err) {

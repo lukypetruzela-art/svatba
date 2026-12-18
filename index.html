@@ -105,6 +105,11 @@ const SHEET_ENDPOINT = "";
   const RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const say = (t, err) => { msg.textContent = t; msg.className = 'msg' + (err ? ' err' : ''); };
   const done = t => { box.classList.add('done'); say(t || OK); };
+  /* osobní odkaz ?p=KÓD: kód si zapamatujeme a z adresy ho uklidíme */
+  const q = new URLSearchParams(location.search).get('p');
+  if (q && /^[a-z0-9]{4,16}$/i.test(q)) { try { sessionStorage.setItem('stdP', q.toLowerCase()); } catch (_) {}
+    q && history.replaceState(null, '', location.pathname + (preview ? '?preview' : '') + location.hash); }
+  const inv = (() => { try { return sessionStorage.getItem('stdP') || ''; } catch (_) { return ''; } })();
   if (localStorage.getItem('stdNotify')) done('Děkujeme, už vás máme v seznamu.');
   em.addEventListener('input', () => { if (msg.classList.contains('err')) say(''); });
   f.addEventListener('submit', async e => {
@@ -118,7 +123,7 @@ const SHEET_ENDPOINT = "";
     btn.disabled = true; say('Odesílám…');
     try {
       const r = await fetch(SHEET_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ email, web: hp.value, t: Date.now() - t0 }) });
+        body: JSON.stringify({ email, p: inv, web: hp.value, t: Date.now() - t0 }) });
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || 'x');
       localStorage.setItem('stdNotify', '1');
