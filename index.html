@@ -33,7 +33,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .place em{font-style:normal;color:var(--tang);padding:0 .55em}
 .cal{display:inline-flex;align-items:center;gap:12px;color:var(--cherry);background:var(--ivory);text-decoration:none;font-family:var(--serif);font-style:italic;font-size:1.05rem;padding:8px 20px 8px 12px;border-radius:999px 999px 999px 4px;transition:background .3s,transform .3s}
 .cal svg{width:30px;height:30px}.cal:hover,.cal:focus-visible{background:var(--guava);transform:translateY(-2px)}
-.names{position:relative;z-index:2;align-self:center;font-size:clamp(3.6rem,9.6vw,10.5rem);line-height:.88;color:var(--ivory)}
+.who{position:relative;z-index:2;align-self:center}
+.for{position:relative;margin:0 0 3vh;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.25rem,2vw,1.9rem);color:var(--guava);display:flex;align-items:center;gap:.7em;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.for::before{content:"";width:2.2em;height:1.5px;background:var(--tang);flex:none}
+.for[hidden]{display:none}
+.names{position:relative;z-index:2;font-size:clamp(3.6rem,9.6vw,10.5rem);line-height:.88;color:var(--ivory)}
 .names span{display:block}.names .a{font-style:italic;color:var(--tang);font-size:.58em;padding-left:1.3em;letter-spacing:0}
 .names .l{padding-left:.35em}
 .date{position:relative;z-index:2;align-self:center;text-align:right;line-height:.78;color:var(--guava);font-size:min(36vh,24vw);letter-spacing:-.06em;font-feature-settings:"lnum"}
@@ -60,74 +64,88 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
  .top{flex-direction:column;align-items:flex-start;gap:0;display:contents}
  .place{order:3;margin-top:22px;font-size:.7rem;letter-spacing:.26em;line-height:2}
  .cal{order:4;justify-self:start;margin-top:20px}
- .names{order:1;font-size:19vw;margin-top:6vh}
+ .who{order:1}
+ .for{margin:6vh 0 -3vh;font-size:1.15rem;max-width:80%}
+ .names{font-size:19vw;margin-top:6vh}
  .date{order:2;text-align:left;font-size:30vw;margin-top:9vh}
  .date b{display:inline}.date .yr{font-size:.42em;margin-top:.2em}
  .note{order:5;grid-column:1;margin-top:34px}
- .b1{width:60vw;height:60vw;left:auto;right:-26vw;top:-26vw;bottom:auto}.ring{width:80vw;height:80vw;left:-36vw;top:-30vw}.b2{width:34vw;height:34vw;left:auto;right:-17vw;top:46%;bottom:auto}
+ .b1{width:50vw;height:50vw;left:auto;right:-26vw;top:-30vw;bottom:auto}.ring{width:80vw;height:80vw;left:-36vw;top:-30vw}.b2{width:34vw;height:34vw;left:auto;right:-17vw;top:46%;bottom:auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="s"><i class="ring" aria-hidden="true"></i><i class="blob b1" aria-hidden="true"></i><i class="blob b2" aria-hidden="true"></i>
-<div class="top rise"><p class="place"><a href="https://trojhouse.cz" target="_blank" rel="noopener">Trojhouse</a><em>·</em>Trojanovice<em>·</em>Beskydy</p><a class="cal" href="/tereza-lukas.ics" download="tereza-lukas.ics" aria-label="Uložit datum do kalendáře"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 13.5c0-2 1.5-3.5 3.5-3.5h23c2 0 3.5 1.5 3.5 3.5V36c0 2-1.5 3.5-3.5 3.5h-23C10.5 39.5 9 38 9 36Z"/><path d="M9 19h30M17 6.5v7M31 6.5v7"/><path d="M21.5 25.5l2.5-1.6v10" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Uložit datum</span></a></div>
-<h1 class="names serif rise"><span>Tereza</span><span class="a">&amp;</span><span class="l">Lukáš</span></h1>
+<div class="top rise"><p class="place"><a href="https://trojhouse.cz" target="_blank" rel="noopener">Trojhouse</a><em>·</em>Trojanovice<em>·</em>Beskydy</p><a class="cal" href="/tereza-lukas.ics" aria-label="Uložit datum do kalendáře"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 13.5c0-2 1.5-3.5 3.5-3.5h23c2 0 3.5 1.5 3.5 3.5V36c0 2-1.5 3.5-3.5 3.5h-23C10.5 39.5 9 38 9 36Z"/><path d="M9 19h30M17 6.5v7M31 6.5v7"/><path d="M21.5 25.5l2.5-1.6v10" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Uložit datum</span></a></div>
+<div class="who"><p class="for" id="for" aria-live="polite" hidden></p>
+<h1 class="names serif rise"><span>Tereza</span><span class="a">&amp;</span><span class="l">Lukáš</span></h1></div>
 <p class="date serif rise" aria-label="28. září 2027"><b>28<i>.</i></b> <b>9<i>.</i></b><span class="yr">2027</span></p>
 <section class="note rise" id="notify" aria-labelledby="nh" hidden>
     <h2 id="nh">To nejlepší teprve přijde.</h2>
     <p>Nechte nám svůj e-mail. Až budeme mít další informace, ozveme se.</p>
-    <form id="nf" method="POST" novalidate>
+    <form id="nf" novalidate>
       <div class="field">
         <label for="em" class="hp">E-mail</label>
-        <input id="em" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="váš@email.cz" maxlength="254" required>
+        <input id="em" name="email" type="email" inputmode="email" autocomplete="email" placeholder="váš@email.cz" maxlength="254" required>
         <button type="submit">Dejte mi vědět</button>
       </div>
-      <div class="hp" aria-hidden="true"><label for="web">Nevyplňujte</label><input id="web" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div>
-      <input type="hidden" name="locale" value="cs"><input type="hidden" name="html_type" value="simple">
+      <div class="hp" aria-hidden="true"><label for="web">Nevyplňujte</label><input id="web" name="web" value="" tabindex="-1" autocomplete="off"></div>
       <p class="msg" id="nm" role="status" aria-live="polite"></p>
     </form>
   </section>
 </main>
 <script>
-/* Brevo: adresa z atributu action vygenerovaného HTML formuláře (https://….sibforms.com/serve/…).
-   Seznam „Svatba 2027“ a double opt-in se nastavují v Brevo u formuláře. Žádný API klíč sem nepatří.
+/* Adresa nasazené webové aplikace Google Apps Script (viz apps-script/notify.gs), končí /exec.
    Dokud je prázdná, formulář se veřejně nezobrazí (náhled: ?preview). */
-const BREVO_ACTION = "";
+const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbx1TQ0yNitqDlduWB5ZWNHSdw6XUiWPeHH4kzL1oIoarnkelxhOaHFJmQmLgwWqQrET/exec";
 
 (() => {
   const box = document.getElementById('notify');
   const preview = new URLSearchParams(location.search).has('preview');
-  if (!BREVO_ACTION && !preview) return;
+  if (!SHEET_ENDPOINT && !preview) return;
   box.hidden = false;
   const f = document.getElementById('nf'), em = document.getElementById('em'), hp = document.getElementById('web'),
         msg = document.getElementById('nm'), btn = f.querySelector('button'), t0 = Date.now();
-  const OK = 'Děkujeme! Potvrďte svůj e-mail a až bude čas, dáme vám vědět.';
+  const OK = 'Děkujeme! Až bude čas, dáme vám vědět.';
+  const BAD = 'Tohle nevypadá jako platný e-mail. Zkontrolujte ho prosím.';
   const RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const say = (t, err) => { msg.textContent = t; msg.className = 'msg' + (err ? ' err' : ''); };
-  const done = () => { box.classList.add('done'); say(OK); };
-  if (BREVO_ACTION) f.action = BREVO_ACTION;
+  const done = t => { box.classList.add('done'); say(t || OK); };
+  /* osobní odkaz ?p=KÓD: kód si zapamatujeme a z adresy ho uklidíme */
+  const q = new URLSearchParams(location.search).get('p');
+  if (q && /^[a-z0-9]{4,16}$/i.test(q)) { try { sessionStorage.setItem('stdP', q.toLowerCase()); } catch (_) {}
+    q && history.replaceState(null, '', location.pathname + (preview ? '?preview' : '') + location.hash); }
+  const inv = (() => { try { return sessionStorage.getItem('stdP') || ''; } catch (_) { return ''; } })();
+  /* oslovení „Pro …“ – jména drží jen soukromý Apps Script, ne veřejný kód webu */
+  const forEl = document.getElementById('for');
+  const showFor = t => { if (t) { forEl.textContent = 'Pro ' + t; forEl.hidden = false; } };
+  if (inv && SHEET_ENDPOINT) {
+    let c = null; try { c = sessionStorage.getItem('stdPro'); } catch (_) {}
+    if (c) showFor(c);
+    else fetch(SHEET_ENDPOINT + '?p=' + encodeURIComponent(inv)).then(r => r.json())
+      .then(j => { if (j.pro) { showFor(j.pro); try { sessionStorage.setItem('stdPro', j.pro); } catch (_) {} } }).catch(() => {});
+  }
+  if (localStorage.getItem('stdNotify')) done('Děkujeme, už vás máme v seznamu.');
   em.addEventListener('input', () => { if (msg.classList.contains('err')) say(''); });
   f.addEventListener('submit', async e => {
     e.preventDefault();
     if (btn.disabled) return;
-    em.value = em.value.trim();
-    if (!em.value) { say('Vyplňte prosím svůj e-mail.', 1); em.focus(); return; }
-    if (em.value.length > 254 || !RE.test(em.value)) { say('Tohle nevypadá jako platný e-mail. Zkontrolujte ho prosím.', 1); em.focus(); return; }
+    const email = em.value.trim().toLowerCase();
+    if (!email) { say('Vyplňte prosím svůj e-mail.', 1); em.focus(); return; }
+    if (email.length > 254 || !RE.test(email)) { say(BAD, 1); em.focus(); return; }
     if (hp.value || Date.now() - t0 < 2500) { done(); return; }            // bot: tváříme se, že prošlo
-    if (!BREVO_ACTION) { say('Náhled: formulář zatím není napojený na Brevo.', 1); return; }
+    if (!SHEET_ENDPOINT) { say('Náhled: formulář zatím není napojený na tabulku.', 1); return; }
     btn.disabled = true; say('Odesílám…');
-    const data = new FormData(f);
     try {
-      let r;
-      try { r = await fetch(BREVO_ACTION, { method: 'POST', body: data }); }
-      catch (_) { await fetch(BREVO_ACTION, { method: 'POST', body: data, mode: 'no-cors' }); done(); return; }
-      const j = await r.json().catch(() => ({}));
-      if (r.ok && j.success !== false) { done(); return; }
-      say(/mail/i.test(JSON.stringify(j.errors || '')) ? 'Tohle nevypadá jako platný e-mail. Zkontrolujte ho prosím.'
-                                                       : 'Odeslání se nepovedlo. Zkuste to prosím za chvíli znovu.', 1);
-    } catch (_) {
-      say('Odeslání se nepovedlo. Zkontrolujte připojení a zkuste to znovu.', 1);
+      const r = await fetch(SHEET_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ email, p: inv, web: hp.value, t: Date.now() - t0 }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'x');
+      localStorage.setItem('stdNotify', '1');
+      done(j.dup ? 'Tenhle e-mail už u nás máme. Až bude čas, dáme vám vědět.' : OK);
+    } catch (err) {
+      say(err.message === 'invalid' ? BAD : 'Odeslání se nepovedlo. Zkuste to prosím za chvíli znovu.', 1);
     } finally { btn.disabled = false; }
   });
 })();
