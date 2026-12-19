@@ -26,6 +26,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .ring{position:absolute;z-index:0;left:-10vw;top:-14vw;width:36vw;height:36vw;border:1.4px solid var(--gold);border-radius:50%;opacity:.9}
 .b1,.b2,.ring{animation:pop 1.6s cubic-bezier(.2,.8,.2,1) both}.b2{animation-delay:.2s}
 @keyframes pop{from{opacity:0;scale:.85}}
+.b1,.b2,.ring{translate:var(--px,0) var(--py,0);transition:translate .9s cubic-bezier(.2,.8,.2,1)}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 .rise{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .top{position:relative;z-index:2;grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .place{font-size:.76rem;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--ivory)}
@@ -43,6 +45,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .date{position:relative;z-index:2;align-self:center;text-align:right;line-height:.78;color:var(--guava);font-size:min(36vh,24vw);letter-spacing:-.06em;font-feature-settings:"lnum"}
 .date b{display:block;font-weight:300}.date i{font-style:normal;color:var(--tang)}
 .date .yr{display:block;margin-top:.12em;font-size:.36em;color:var(--ivory);letter-spacing:.02em;font-style:italic}
+.date .cd{display:block;margin-top:1.6vh;font:400 .8rem/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ivory);opacity:.85}.cd b{display:inline;font:italic 400 1.5em var(--serif);letter-spacing:0;color:var(--guava);margin:0 .3em 0 .7em}.cd b:first-child{margin-left:0}
 .date{animation-delay:.25s}.names{animation-delay:.1s}
 .note{position:relative;z-index:2;grid-column:1/2;max-width:30rem;padding-top:16px;animation-delay:.45s}
 .note h2{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.5rem,2.1vw,2rem);line-height:1.1;color:var(--guava)}
@@ -80,7 +83,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 <div class="top rise"><p class="place"><a href="https://trojhouse.cz" target="_blank" rel="noopener">Trojhouse</a><em>·</em>Trojanovice<em>·</em>Beskydy</p><a class="cal" href="/tereza-lukas.ics" aria-label="Uložit datum do kalendáře"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 13.5c0-2 1.5-3.5 3.5-3.5h23c2 0 3.5 1.5 3.5 3.5V36c0 2-1.5 3.5-3.5 3.5h-23C10.5 39.5 9 38 9 36Z"/><path d="M9 19h30M17 6.5v7M31 6.5v7"/><path d="M21.5 25.5l2.5-1.6v10" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Uložit datum</span></a></div>
 <div class="who"><p class="for" id="for" aria-live="polite" hidden></p>
 <h1 class="names serif rise"><span>Tereza</span><span class="a">&amp;</span><span class="l">Lukáš</span></h1></div>
-<p class="date serif rise" aria-label="28. září 2027"><b>28<i>.</i></b> <b>9<i>.</i></b><span class="yr">2027</span></p>
+<p class="date serif rise" aria-label="28. září 2027"><b>28<i>.</i></b> <b>9<i>.</i></b><span class="yr">2027</span><span class="cd" id="cd" aria-hidden="true"></span></p>
 <section class="note rise" id="notify" aria-labelledby="nh" hidden>
     <h2 id="nh">To nejlepší teprve přijde.</h2>
     <p>Nechte nám svůj e-mail. Až budeme mít další informace, ozveme se.</p>
@@ -111,7 +114,7 @@ const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbx1TQ0yNitqDlduW
   const BAD = 'Tohle nevypadá jako platný e-mail. Zkontrolujte ho prosím.';
   const RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const say = (t, err) => { msg.textContent = t; msg.className = 'msg' + (err ? ' err' : ''); };
-  const done = t => { box.classList.add('done'); say(t || OK); };
+  const done = (t, fx) => { box.classList.add('done'); say(t || OK); if (fx) confetti(); };
   /* osobní odkaz ?p=KÓD: kód si zapamatujeme a z adresy ho uklidíme */
   const q = new URLSearchParams(location.search).get('p');
   if (q && /^[a-z0-9]{4,16}$/i.test(q)) { try { sessionStorage.setItem('stdP', q.toLowerCase()); } catch (_) {}
@@ -143,12 +146,60 @@ const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbx1TQ0yNitqDlduW
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || 'x');
       localStorage.setItem('stdNotify', '1');
-      done(j.dup ? 'Tenhle e-mail už u nás máme. Až bude čas, dáme vám vědět.' : OK);
+      done(j.dup ? 'Tenhle e-mail už u nás máme. Až bude čas, dáme vám vědět.' : OK, 1);
     } catch (err) {
       say(err.message === 'invalid' ? BAD : 'Odeslání se nepovedlo. Zkuste to prosím za chvíli znovu.', 1);
     } finally { btn.disabled = false; }
   });
 })();
+/* odpočet do svatby */
+(() => {
+  const el = document.getElementById('cd'), T = new Date(2027, 8, 28, 0, 0).getTime();
+  const w = (n, a, b, c) => n === 1 ? a : n > 1 && n < 5 ? b : c;
+  const tick = () => { let s = Math.floor((T - Date.now()) / 1000);
+    if (s <= 0) { el.textContent = 'Je to dnes!'; return; }
+    const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    el.innerHTML = 'ještě <b>' + d + '</b>' + w(d, 'den', 'dny', 'dní') + '<b>' + h + '</b>' + w(h, 'hodina', 'hodiny', 'hodin') + '<b>' + m + '</b>' + w(m, 'minuta', 'minuty', 'minut');
+    setTimeout(tick, 1000 * (60 - new Date().getSeconds())); };
+  tick();
+})();
+/* živý papír: vrstvy se jemně posouvají za myší / náklonem telefonu */
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+(() => {
+  if (calm) return;
+  const L = [['.ring', -18], ['.b1', 34], ['.b2', -46]].map(([q, k]) => [document.querySelector(q), k]);
+  let raf = 0, x = 0, y = 0;
+  const set = (nx, ny) => { x = Math.max(-1, Math.min(1, nx)); y = Math.max(-1, Math.min(1, ny));
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0;
+      L.forEach(([el, k]) => { el.style.setProperty('--px', (x * k).toFixed(1) + 'px'); el.style.setProperty('--py', (y * k).toFixed(1) + 'px'); }); }); };
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') set(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
+  const tilt = e => { if (e.gamma != null) set(e.gamma / 25, (e.beta - 40) / 25); };
+  const DO = window.DeviceOrientationEvent;
+  if (DO && typeof DO.requestPermission === 'function') {                // iPhone: povolení až po klepnutí
+    addEventListener('touchend', function ask() { removeEventListener('touchend', ask);
+      DO.requestPermission().then(r => { if (r === 'granted') addEventListener('deviceorientation', tilt); }).catch(() => {}); });
+  } else if (DO) addEventListener('deviceorientation', tilt);
+})();
+/* papírové konfety v barvách svatby */
+function confetti() {
+  if (calm) return;
+  const c = document.createElement('canvas'); c.id = 'cf'; document.body.appendChild(c);
+  const g = c.getContext('2d'), d = devicePixelRatio || 1, W = c.width = innerWidth * d, H = c.height = innerHeight * d;
+  const col = ['#F48389', '#B17A9A', '#FA7507', '#AD8400', '#E9C9AD'];
+  const o = document.getElementById('nm').getBoundingClientRect(), ox = (o.left + 140) * d, oy = o.top * d;
+  const P = Array.from({ length: 140 }, () => { const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = (8 + Math.random() * 14) * d;
+    return { x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: (6 + Math.random() * 10) * d, h: (4 + Math.random() * 7) * d,
+      r: Math.random() * 6, vr: (Math.random() - .5) * .3, f: Math.random() * 6, c: col[Math.random() * col.length | 0], round: Math.random() < .3 }; });
+  const t0 = performance.now();
+  (function tick(t) {
+    g.clearRect(0, 0, W, H);
+    P.forEach(p => { p.vx *= .985; p.vy = p.vy * .985 + .32 * d; p.x += p.vx + Math.sin(p.f += .08) * d; p.y += p.vy; p.r += p.vr;
+      g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.scale(1, Math.cos(p.f)); g.fillStyle = p.c;
+      if (p.round) { g.beginPath(); g.arc(0, 0, p.h / 1.6, 0, 7); g.fill(); } else g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      g.restore(); });
+    if (t - t0 < 4200) requestAnimationFrame(tick); else c.remove();
+  })(t0);
+}
 </script>
 </body>
 </html>
