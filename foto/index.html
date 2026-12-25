@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fotky · Tereza &amp; Lukáš</title>
+<meta name="description" content="Společná galerie ze svatby. Přidejte i své fotky.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6F0219">
+<meta property="og:title" content="Fotky · Tereza &amp; Lukáš">
+<meta property="og:description" content="Společná galerie ze svatby. Přidejte i své fotky.">
+<meta property="og:image" content="https://www.terezalukas.cz/og.jpg">
+<link rel="icon" href="/apple-touch-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300;1,9..144,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--cherry:#6F0219;--guava:#F48389;--orchid:#B17A9A;--tang:#FA7507;--gold:#AD8400;--ivory:#E9C9AD;--serif:"Fraunces",Georgia,serif;--sans:"Karla",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{background:var(--cherry);color:var(--ivory);font-family:var(--sans);line-height:1.5;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+main{position:relative;overflow:hidden;min-height:100vh;padding:28px clamp(20px,5vw,80px) 80px}
+.blob{position:absolute;right:-12vw;top:-12vw;width:34vw;height:34vw;background:var(--orchid);border-radius:58% 42% 52% 48%/55% 48% 52% 45%}
+.home{position:relative;color:var(--ivory);font:italic 400 1.15rem var(--serif);text-decoration-color:var(--tang);text-underline-offset:.35em}
+h1{position:relative;margin-top:5vh;font:300 clamp(4.4rem,13vw,10rem)/.9 var(--serif);font-variation-settings:"opsz" 144;letter-spacing:-.04em;color:var(--guava)}h1 i{font-style:normal;color:var(--tang)}
+.lead{position:relative;margin-top:clamp(28px,4vw,56px);max-width:30rem;font:italic 300 1.35rem/1.35 var(--serif)}
+.up{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px 28px;margin-top:28px}
+.up label.n{display:block;font-size:.9rem}
+.up input[type=text]{display:block;width:15rem;background:none;border:0;border-bottom:1.5px solid var(--ivory);color:var(--ivory);font:400 1.05rem var(--sans);padding:8px 0;border-radius:0}
+.up input[type=text]::placeholder{color:var(--ivory);opacity:.55}
+.pick{position:relative;display:inline-block;background:var(--tang);color:var(--cherry);font:italic 400 1.35rem var(--serif);padding:14px 30px 16px;border-radius:999px 999px 999px 4px;cursor:pointer;transition:background .3s}
+.pick:hover,.pick:focus-within{background:var(--guava)}.pick:focus-within{outline:2px solid var(--ivory);outline-offset:4px}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.st{position:relative;min-height:1.5em;margin-top:18px}.st button{background:none;border:0;color:var(--tang);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px 6px}
+.bar{height:4px;max-width:30rem;margin-top:8px;background:rgba(233,201,173,.25);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--tang);transition:width .3s}
+.gal{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30vw,230px),1fr));gap:clamp(5px,1vw,14px);margin-top:30px}
+.gal button{display:block;width:100%;aspect-ratio:1;border:0;padding:0;background:rgba(233,201,173,.12);border-radius:22px 6px 22px 6px;overflow:hidden;cursor:zoom-in}
+.gal li:nth-child(5n+2) button{border-radius:6px 40px 6px 22px}
+.gal img{display:block;width:100%;height:100%;object-fit:cover}
+.empty{margin-top:30px;font:italic 300 1.35rem var(--serif);color:var(--guava)}
+:focus-visible{outline:2px solid var(--tang);outline-offset:3px}
+dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;background:rgba(40,0,9,.96);color:var(--ivory)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+dialog img{width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
+.dt,.db{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
+dialog button,dialog a{background:none;border:0;color:var(--ivory);font:italic 400 1.1rem var(--serif);padding:10px 12px;cursor:pointer;text-underline-offset:.3em}
+@media(max-width:600px){.blob{width:56vw;height:56vw;right:-28vw}.pick{width:100%;text-align:center}.up input[type=text],.up>div{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<i class="blob" aria-hidden="true"></i>
+<a class="home" href="/">Tereza &amp; Lukáš</a>
+<h1>Fotky<i>.</i></h1>
+<p class="lead" id="lead">Vyfotili jste něco hezkého? Přidejte to sem, uvidí to všichni.</p>
+<div class="up" id="up">
+  <div><label class="n" for="kdo">Kdo fotil (nepovinné)</label><input type="text" id="kdo" maxlength="40" autocomplete="name" placeholder="vaše jméno"></div>
+  <label class="pick">Přidat fotky<input type="file" id="pick" accept="image/*" multiple></label>
+</div>
+<div class="st" id="st" role="status" aria-live="polite"></div>
+<div class="bar" id="bar" hidden><i></i></div>
+<p class="empty" id="empty">Načítám fotky…</p>
+<ul class="gal" id="gal"></ul>
+</main>
+<dialog id="lb" aria-label="Fotka">
+  <div class="dt"><span id="lbn"></span><button type="button" id="lbx">Zavřít</button></div>
+  <img id="lbi" alt="" referrerpolicy="no-referrer">
+  <div class="db"><button type="button" id="lbp">Předchozí</button><a id="lbd" target="_blank" rel="noopener">Stáhnout</a><button type="button" id="lbf">Další</button></div>
+</dialog>
+<script>
+/* Stejná webová aplikace jako formulář na úvodní stránce (apps-script/notify.gs). */
+const API = 'https://script.google.com/macros/s/AKfycbx1TQ0yNitqDlduWB5ZWNHSdw6XUiWPeHH4kzL1oIoarnkelxhOaHFJmQmLgwWqQrET/exec';
+const $ = id => document.getElementById(id);
+const pl = (n, a, b, c) => n === 1 ? a : n > 1 && n < 5 ? b : c;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const thumb = (id, w) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+const thumb2 = (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
+let photos = [], shown = '';          // [id, kdo]
+const local = new Map();              // právě nahrané: id → náhled z telefonu, než ho Disk připraví
+
+/* ── mřížka ── */
+function setImg(img, id, w, gone) {
+  if (local.has(id)) { img.onerror = null; img.src = local.get(id); return; }
+  let n = 0;
+  img.onerror = () => { if (++n === 1) img.src = thumb2(id, w); else { img.onerror = null; gone && gone(); } };
+  img.src = thumb(id, w);
+}
+function render() {
+  const key = photos.map(p => p[0]).join();
+  $('empty').hidden = photos.length > 0;
+  if (!photos.length) $('empty').textContent = 'Zatím tu nic není. Buďte první!';
+  if (key === shown) return;
+  shown = key;
+  const have = new Map([...$('gal').children].map(li => [li.dataset.id, li]));
+  $('gal').replaceChildren(...photos.map(([id, kdo]) => {
+    if (have.has(id)) return have.get(id);
+    const li = document.createElement('li'), b = document.createElement('button'), img = new Image();
+    li.dataset.id = id; b.type = 'button'; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+    img.alt = kdo ? 'Fotka, ' + kdo : 'Fotka ze svatby';
+    setImg(img, id, 500, () => { li.hidden = true; });   // smazaná na Disku
+    b.append(img); b.onclick = () => ukaz(id); li.append(b); return li;
+  }));
+}
+async function load() {
+  try {
+    const j = await (await fetch(API + '?foto=1')).json();
+    if (!Array.isArray(j.fotky)) {                        // Apps Script ještě nemá část pro galerii
+      $('up').hidden = true; $('lead').textContent = 'Galerii pro vás chystáme.'; $('empty').hidden = true; return false;
+    }
+    const ids = new Set(j.fotky.map(p => p[0]));          // čerstvě nahrané nesmí na chvíli zmizet
+    photos = [...photos.filter(p => local.has(p[0]) && !ids.has(p[0])), ...j.fotky];
+    render();
+  } catch (_) { if (!photos.length) { $('empty').hidden = false; $('empty').textContent = 'Fotky se teď nepodařilo načíst. Zkusíme to za chvíli znovu.'; } }
+  return true;
+}
+(async function loop() {
+  if (!(await load())) return;
+  for (;;) { await sleep(30000); if (!document.hidden) await load(); }
+})();
+
+/* ── nahrávání ── */
+$('kdo').value = localStorage.getItem('fotoKdo') || '';
+$('kdo').addEventListener('change', e => localStorage.setItem('fotoKdo', e.target.value.trim()));
+const b64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(',') + 1)); r.onerror = no; r.readAsDataURL(blob); });
+async function shrink(file) {                             // delší strana 2560 px, natočení podle EXIF
+  const u = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = u; await img.decode();
+    const k = Math.min(1, 2560 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    const out = await new Promise(r => c.toBlob(r, 'image/jpeg', .87)); c.width = c.height = 0;
+    return out || file;
+  } catch (_) { return file; }                            // třeba HEIC na Androidu: pošleme originál
+  finally { URL.revokeObjectURL(u); }
+}
+const FATAL = { type: 1, big: 1 };
+async function send(job) {
+  const blob = await shrink(job.file);
+  if (blob.size > 20e6) throw new Error('big');
+  const body = JSON.stringify({ foto: await b64(blob), uid: job.uid, jmeno: job.kdo });
+  for (let i = 0; ; i++) {
+    try {
+      const j = await (await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body })).json();
+      if (!j.ok) throw new Error(j.error);
+      if (blob.type === 'image/jpeg') local.set(j.id, URL.createObjectURL(blob));
+      photos = [[j.id, job.kdo], ...photos.filter(p => p[0] !== j.id)]; render(); return;
+    } catch (e) { if (FATAL[e.message] || i >= 3) throw e; await sleep(2000 * 2 ** i + Math.random() * 1500); }
+  }
+}
+let queue = [], failed = [], bad = 0, total = 0, done = 0, workers = 0;
+function stav() {
+  const busy = workers > 0;
+  $('bar').hidden = !busy; $('bar').firstElementChild.style.width = (total ? done / total * 100 : 0) + '%';
+  if (busy) { $('st').textContent = `Nahrávám ${Math.min(done + 1, total)} z ${total}. Nechte prosím stránku otevřenou.`; return; }
+  const ok = total - failed.length - bad, t = [];
+  if (ok) t.push(`Děkujeme! ${pl(ok, 'Přibyla', 'Přibyly', 'Přibylo')} ${ok} ${pl(ok, 'fotka', 'fotky', 'fotek')}.`);
+  if (bad) t.push(`${bad} ${pl(bad, 'soubor nejde', 'soubory nejdou', 'souborů nejde')} nahrát, zkuste jiný formát.`);
+  if (failed.length) t.push(`${failed.length} ${pl(failed.length, 'fotka se nenahrála', 'fotky se nenahrály', 'fotek se nenahrálo')}.`);
+  $('st').textContent = t.join(' ');
+  if (failed.length) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Zkusit znovu';
+    b.onclick = () => start(failed); $('st').append(b); }
+}
+async function work() {
+  workers++; stav();
+  while (queue.length) {
+    const job = queue.shift();
+    try { await send(job); } catch (e) { if (FATAL[e.message]) bad++; else failed.push(job); }
+    done++; stav();
+  }
+  workers--; stav();
+}
+function start(jobs) {
+  if (!workers) { total = done = bad = 0; failed = []; }
+  queue.push(...jobs); total += jobs.length;
+  while (workers < 2 && queue.length) work();
+  stav();
+}
+$('pick').addEventListener('change', e => {
+  const kdo = $('kdo').value.trim(); localStorage.setItem('fotoKdo', kdo);
+  const jobs = [...e.target.files].map(file => ({ file, kdo, uid: Date.now().toString(36) + Math.random().toString(36).slice(2, 12) }));
+  e.target.value = ''; if (jobs.length) start(jobs);
+});
+addEventListener('beforeunload', e => { if (workers) e.preventDefault(); });
+
+/* ── velká fotka ── */
+let cur = '';
+const vis = () => photos.filter(p => { const li = [...$('gal').children].find(l => l.dataset.id === p[0]); return li && !li.hidden; });
+function ukaz(id) {
+  const p = photos.find(x => x[0] === id); if (!p) return; cur = id;
+  $('lbi').removeAttribute('src'); setImg($('lbi'), id, 1600);
+  $('lbi').alt = p[1] ? 'Fotka, ' + p[1] : 'Fotka ze svatby'; $('lbn').textContent = p[1] || '';
+  $('lbd').href = `https://drive.google.com/uc?export=download&id=${id}`;
+  if (!$('lb').open) $('lb').showModal();
+}
+const step = d => { const v = vis(), i = v.findIndex(p => p[0] === cur); if (v.length) ukaz(v[(i + d + v.length) % v.length][0]); };
+$('lbp').onclick = () => step(-1); $('lbf').onclick = () => step(1); $('lbx').onclick = () => $('lb').close();
+$('lb').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+let sx = null, sy = 0;
+$('lbi').addEventListener('touchstart', e => { sx = e.touches.length === 1 ? e.touches[0].clientX : null; sy = e.touches[0].clientY; }, { passive: true });
+$('lbi').addEventListener('touchend', e => { if (sx === null || (window.visualViewport && visualViewport.scale > 1.05)) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx > 0 ? -1 : 1); });
+</script>
+</body>
+</html>
