@@ -119,6 +119,16 @@ html{scroll-behavior:smooth}
 .pics{padding-bottom:clamp(80px,14vh,160px)}.pics .lead{max-width:34rem}
 .pics .blob{width:30vw;height:30vw;right:-6vw;bottom:-12vw;background:var(--tang);rotate:14deg}
 @media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}.jump{order:6;grid-column:1;grid-row:auto;justify-self:start;margin-top:30px}.sec h2{font-size:17vw}.mtxt{grid-template-columns:minmax(0,1fr)}.foto{margin-top:-40px}.foto img{aspect-ratio:1;object-position:46% 100%}.pics .blob{width:50vw;height:50vw;right:-24vw;bottom:-26vw}}
+/* papírová louka: kde host klepne do prázdna, vykvete papírová kytka */
+.s{touch-action:manipulation}.top{pointer-events:none}.top>*{pointer-events:auto}
+.who,.date,.note,.jump{-webkit-tap-highlight-color:transparent}
+.fl{position:absolute;z-index:1;pointer-events:none;translate:-50% -50%;filter:drop-shadow(0 5px 7px rgba(30,0,8,.35))}
+.fl svg{display:block;width:100%;height:100%;overflow:visible;rotate:var(--r);animation:bloom .9s cubic-bezier(.3,1.5,.5,1) both}
+.fl.off{opacity:0;transform:translateY(60px) rotate(40deg);transition:opacity .5s,transform .6s ease-in}
+@keyframes bloom{from{scale:0;rotate:calc(var(--r) - 110deg)}}
+.hint{position:absolute;z-index:2;right:3vw;bottom:0;max-width:11em;border:0;background:none;cursor:pointer;color:var(--ivory);font:italic 300 1.15rem/1.3 var(--serif);text-align:center;padding:8px;transition:color .3s}
+.hint:hover{color:var(--tang)}
+@media(max-width:820px){.hint{right:0;bottom:auto;top:100%;margin-top:4px;font-size:1rem;text-align:right;padding:8px 0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -126,7 +136,7 @@ html{scroll-behavior:smooth}
 <main class="s"><i class="ring" aria-hidden="true"></i><i class="blob b1" aria-hidden="true"></i><i class="blob b2" aria-hidden="true"></i>
 <div class="top rise"><p class="place"><a href="https://trojhouse.cz" target="_blank" rel="noopener">Trojhouse</a><em>·</em>Trojanovice<em>·</em>Beskydy</p><div class="calw"><button class="cal" type="button" id="calb" aria-expanded="false" aria-controls="calm"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 13.5c0-2 1.5-3.5 3.5-3.5h23c2 0 3.5 1.5 3.5 3.5V36c0 2-1.5 3.5-3.5 3.5h-23C10.5 39.5 9 38 9 36Z"/><path d="M9 19h30M17 6.5v7M31 6.5v7"/><path d="M21.5 25.5l2.5-1.6v10" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Uložit datum</span></button><div class="calm" id="calm" hidden><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Svatba%20Terezy%20a%20Luk%C3%A1%C5%A1e&amp;dates=20270928/20270929&amp;location=Trojhouse%2C%20Trojanovice%2C%20Beskydy&amp;details=https%3A%2F%2Fterezalukas.cz" target="_blank" rel="noopener">Google Kalendář</a><a href="/tereza-lukas.ics">Apple / Outlook (.ics)</a></div></div></div>
 <div class="who"><p class="for" id="for" aria-live="polite" hidden></p>
-<h1 class="names serif rise"><span>Tereza</span><span class="a">&amp;</span><span class="l">Lukáš</span></h1></div>
+<h1 class="names serif rise"><span>Tereza</span><span class="a">&amp;</span><span class="l">Lukáš</span></h1><button class="hint" id="hint" type="button" hidden>Klepněte do prázdna, něco vykvete</button></div>
 <p class="date serif rise" aria-label="28. září 2027"><b>28<i>.</i></b> <b>9<i>.</i></b><span class="yr">2027</span><span class="cd" id="cd" aria-hidden="true"></span></p>
 <section class="note rise" id="notify" aria-labelledby="nh" hidden>
     <h2 id="nh">To nejlepší teprve přijde.</h2>
@@ -322,6 +332,59 @@ function confetti() {
     if (t - t0 < 4200) requestAnimationFrame(tick); else c.remove();
   })(t0);
 }
+/* papírová louka: klepnutí do prázdna = nová kytka. Textu se vyhne, po dvanácté nabídne úklid. */
+(() => {
+  const s = document.querySelector('.s'), hint = document.getElementById('hint'), menu = document.getElementById('calm');
+  const T0 = hint.textContent, MAX = 40, FULL = 12;
+  const col = ['#F48389', '#B17A9A', '#FA7507', '#E9C9AD', '#AD8400'];
+  const R = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
+  let fl = [], last = '';
+  /* jeden okvětní lístek od středu nahoru, pokaždé trochu jinak „vystřižený“ */
+  const petal = (len, w) => { const a = w * R(.8, 1.15), b = w * R(.8, 1.15), l = len * R(.9, 1.06);
+    return `M0 0C${-a} ${-l * .3} ${-a * 1.1} ${-l * .95} ${R(-2, 2)} ${-l}C${b * 1.1} ${-l * .95} ${b} ${-l * .3} 0 0Z`; };
+  const ring = (n, len, w, c, off = 0) => Array.from({ length: n }, (_, i) =>
+    `<path d="${petal(len, w)}" fill="${c}" transform="rotate(${((i + off) * 360 / n + R(-4, 4)).toFixed(1)})"/>`).join('');
+  const flower = () => {
+    const c = pick(col.filter(x => x !== last)); last = c;
+    const [c2, c3] = col.filter(x => x !== c).sort(() => Math.random() - .5);
+    const mid = (r, f) => `<ellipse rx="${r * R(.9, 1.1)}" ry="${r * R(.85, 1.05)}" fill="${f}"/>`;
+    return pick([
+      () => ring(6, 48, 21, c) + mid(13, c2),                                   // široké lístky
+      () => ring(12, 49, 9, c) + mid(14, c2),                                   // kopretina
+      () => ring(5, 49, 25, c) + ring(5, 29, 12, c2, .5) + mid(7, c3),          // dvojitá
+      () => ring(8, 48, 14, c) + mid(17, c2) + mid(8, c3)                       // s terčem
+    ])();
+  };
+  const rects = () => { const o = [];
+    s.querySelectorAll('.names>span,.date b,.date .yr,.date .cd,.for,.place').forEach(el => { const r = document.createRange(); r.selectNodeContents(el);
+      for (const q of r.getClientRects()) o.push([q.left, q.top + q.height * .15, q.right, q.bottom - q.height * .15]); });
+    s.querySelectorAll('.note,.jump,.calw,.hint').forEach(el => { const q = el.getBoundingClientRect(); if (q.width) o.push([q.left, q.top, q.right, q.bottom]); });
+    return o; };
+  const room = (x, y, rs) => Math.min(...rs.map(([l, t, r, b]) => Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b))));
+  const text = () => { hint.textContent = fl.length >= FULL ? 'To je ale louka! Uklidit?' : T0; };
+  const drop = f => { f.classList.add('off'); setTimeout(() => f.remove(), calm ? 0 : 650); };
+  const plant = (x, y, want = Math.min(R(38, 72), innerWidth * R(.07, .11))) => {
+    const r = Math.min(want, room(x, y, rects()) - 4); if (r < 12) return false;
+    const b = s.getBoundingClientRect(), f = document.createElement('i');
+    f.className = 'fl'; f.setAttribute('aria-hidden', 'true');
+    f.style.cssText = `left:${(x - b.left) / b.width * 100}%;top:${(y - b.top) / b.height * 100}%;width:${r * 2}px;height:${r * 2}px;--r:${R(0, 360) | 0}deg`;
+    f.innerHTML = `<svg viewBox="-50 -50 100 100">${flower()}</svg>`;
+    s.append(f); fl.push(f); if (fl.length > MAX) drop(fl.shift());
+    text(); return true; };
+  s.addEventListener('click', e => {
+    if (!menu.hidden || e.target.closest('a,button,input,label,form,.calw') || !getSelection().isCollapsed) return;
+    plant(e.clientX, e.clientY); });
+  /* tlačítko funguje i z klávesnice: zasadí kytku na volné místo, u plné louky uklidí */
+  hint.addEventListener('click', () => {
+    if (fl.length >= FULL) { fl.forEach(drop); fl = []; text(); return; }
+    const b = s.getBoundingClientRect();
+    for (let i = 0; i < 60; i++) if (plant(R(b.left + 30, b.right - 30), R(Math.max(b.top, 0) + 30, Math.min(b.bottom, innerHeight) - 30))) return; });
+  hint.hidden = false;
+  /* dvě kytky na ukázku */
+  const start = () => { const h = hint.getBoundingClientRect(), k = innerWidth > 820 ? 1 : .6, x = innerWidth > 820 ? h.left + h.width / 2 : h.right - 48;
+    plant(x - 34 * k, h.top - 78 * k, 62 * k); setTimeout(() => plant(x + 48 * k, h.top - 150 * k, 44 * k), calm ? 0 : 350); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(start, calm ? 0 : 1300));
+})();
 </script>
 </body>
 </html>
