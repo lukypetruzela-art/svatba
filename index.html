@@ -93,7 +93,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 }
 /* další sekce: místo, počasí, fotky */
 html{scroll-behavior:smooth}
-.jump{position:relative;z-index:3;grid-column:2;grid-row:3;align-self:end;justify-self:end;display:flex;gap:1.6em;font:italic 400 1.15rem var(--serif);animation-delay:.6s}
+.jump{position:relative;z-index:3;grid-column:2;grid-row:3;align-self:end;justify-self:end;display:flex;flex-wrap:wrap;gap:.7em 1.4em;font:italic 400 1.15rem var(--serif);animation-delay:.6s}
 .jump a,.lk{color:var(--ivory);text-decoration:underline;text-decoration-color:var(--tang);text-decoration-thickness:1.5px;text-underline-offset:.35em;transition:color .3s}
 .jump a:hover,.lk:hover{color:var(--tang)}
 .sec{position:relative;overflow:hidden;padding:clamp(64px,11vh,130px) clamp(24px,5vw,80px)}
@@ -153,6 +153,17 @@ button.b2{border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transpar
 .song button{display:grid;place-items:center;width:40px;height:44px;margin:-4px 0;border:0;background:none;color:inherit;cursor:pointer;transition:color .3s}.song button:hover{color:#B84E00}
 .song svg{width:16px;height:16px;fill:currentColor}.song .p2,.song.on .p1{display:none}.song.on .p2{display:block}
 @media(max-width:820px){.song{top:14px;right:14px}}
+/* 28. září: zajímavosti */
+.stalo{background:var(--guava);color:var(--cherry)}.stalo h2{color:var(--cherry)}.stalo h2 i{color:var(--ivory)}
+.stalo ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(28px,4vw,64px);margin-top:clamp(36px,6vh,64px)}
+.stalo b{display:block;font:italic 300 clamp(2.6rem,4.4vw,4.2rem)/1 var(--serif);letter-spacing:-.03em}
+.stalo h3{margin:14px 0 8px;padding-top:14px;border-top:1.5px solid var(--cherry);font:400 1.35rem/1.25 var(--serif)}
+@media(max-width:820px){.stalo ol{grid-template-columns:minmax(0,1fr)}.stalo b{font-size:3rem}}
+/* dress code: barvy svatby jako vystřižené papíry */
+.dress{background:var(--ivory);color:var(--cherry)}.dress h2{color:var(--cherry)}.dress .duo{align-items:center}.dress p+p{margin-top:12px}
+.sw{list-style:none;display:flex;flex-wrap:wrap;gap:24px clamp(14px,1.6vw,26px)}.sw li{width:clamp(100px,8vw,118px)}
+.sw i{display:block;aspect-ratio:1;border-radius:58% 42% 52% 48%/55% 48% 52% 45%;box-shadow:0 8px 18px rgba(30,0,8,.22)}
+.sw li:nth-child(2n) i{border-radius:71% 29% 58% 42%/38% 64% 36% 62%;rotate:14deg}.sw li:nth-child(3n) i{border-radius:42% 58% 31% 69%/61% 35% 65% 39%;rotate:-10deg}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -176,7 +187,7 @@ button.b2{border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transpar
     </form>
   </section>
 <aside class="song" id="song" aria-label="Naše písnička" hidden><div class="yt"><div id="yt"></div></div><button type="button" id="songb" aria-label="Zapnout hudbu" title="Sarà perché ti amo"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p1" d="M3.500 1.500 14 8 3.500 14.500Z"/><path class="p2" d="M3 2h3.500v12H3ZM9.500 2H13v12H9.500Z"/></svg></button></aside>
-<nav class="jump rise" aria-label="Na stránce"><a href="#misto">Místo</a><a href="#pocasi">Počasí</a><a href="#fotky">Fotky</a></nav>
+<nav class="jump rise" aria-label="Na stránce"><a href="#misto">Místo</a><a href="#pocasi">Počasí</a><a href="#obleceni">Dress code</a><a href="#fotky">Fotky</a></nav>
 </main>
 <section class="sec" id="misto"><div class="mtxt">
 <div>
@@ -202,6 +213,18 @@ button.b2{border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transpar
 <div id="wxhist"><p>Načítám data o počasí…</p></div>
 <p class="src">Noční a denní teplota (barevný pruh) a srážky v Trojanovicích. Průměry zahrnují i dny kolem 28. září (±7 dní), aby je jeden výjimečný rok nezkresloval. Zdroj: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</p>
 </div>
+</div></section>
+<section class="sec stalo" id="stalo">
+<h2 class="serif">28. září<i>.</i></h2>
+<ol>
+<li><b>V září</b><h3>Manželství drží</h3><p>Podle nizozemské studie patří zářijové svatby k těm s nejmenší pravděpodobností rozvodu. Zbytek už zařídíme sami.</p></li>
+<li><b>2027</b><h3>Hvězdy jsou pro</h3><p>Slunce i Venuše ve Vahách, rok Kozy a čínský almanach říká: ideální den na svatbu. Kdo jsme, abychom se hádali s hvězdami.</p></li>
+<li><b>Každý rok</b><h3>Den pití piva</h3><p>V Americe se slaví právě 28. září. My ho v Beskydech poctivě dodržíme.</p></li>
+</ol>
+</section>
+<section class="sec dress" id="obleceni"><div class="duo">
+<div><h2 class="serif">Dress code<i>.</i></h2><p class="lead">Slavnostně a barevně.</p><p>Inspirujte se barvami naší svatby, bílou nechte nevěstě. Večer bývá v horách chladno, tak si vezměte něco navrch.</p><p>Úzké podpatky nechte doma, slaví se i na trávníku.</p></div>
+<ul class="sw" aria-hidden="true"><li><i style="background:#6F0219"></i></li><li><i style="background:#F48389"></i></li><li><i style="background:#B17A9A"></i></li><li><i style="background:#FA7507"></i></li><li><i style="background:#AD8400"></i></li></ul>
 </div></section>
 <section class="sec pics" id="fotky"><i class="blob" aria-hidden="true"></i>
 <h2 class="serif">Fotky<i>.</i></h2>
