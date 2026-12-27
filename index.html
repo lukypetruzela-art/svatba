@@ -139,6 +139,14 @@ button.b2{border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transpar
 .disko .b2 canvas{opacity:1}.disko .b2::before{height:60vw}
 #sv{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .9s}.disko #sv{opacity:1}
 @media(max-width:820px){.b2::before{display:none}.hint{transition:opacity .4s}.disko .hint{opacity:0;pointer-events:none}}
+/* pusa: klepnutí na „&“ */
+.amp{position:relative;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.amp::before{content:"";position:absolute;inset:-.1em -.35em}
+.amp i{display:block;transition:opacity .25s,scale .35s}.amp svg{position:absolute;left:50%;top:50%;width:1em;height:1em;translate:-50% -46%;scale:0;opacity:0;fill:var(--tang);transition:opacity .25s,scale .45s cubic-bezier(.3,1.7,.5,1)}
+.names>span{transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.kiss>.t{transform:translate(.14em,.07em) rotate(3deg)}.kiss>.l{transform:translate(-.1em,-.07em) rotate(-3deg)}
+.kiss .amp i{opacity:0;scale:.3}.kiss .amp svg{opacity:1;scale:1;animation:tep .5s ease-in-out .5s 2}
+@keyframes tep{40%{scale:1.22}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -146,7 +154,7 @@ button.b2{border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transpar
 <main class="s"><i class="ring" aria-hidden="true"></i><i class="blob b1" aria-hidden="true"></i><button class="blob b2" id="disko" type="button" aria-label="Disko koule" aria-pressed="false"></button>
 <div class="top rise"><p class="place"><a href="https://trojhouse.cz" target="_blank" rel="noopener">Trojhouse</a><em>·</em>Trojanovice<em>·</em>Beskydy</p><div class="calw"><button class="cal" type="button" id="calb" aria-expanded="false" aria-controls="calm"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 13.5c0-2 1.5-3.5 3.5-3.5h23c2 0 3.5 1.5 3.5 3.5V36c0 2-1.5 3.5-3.5 3.5h-23C10.5 39.5 9 38 9 36Z"/><path d="M9 19h30M17 6.5v7M31 6.5v7"/><path d="M21.5 25.5l2.5-1.6v10" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Uložit datum</span></button><div class="calm" id="calm" hidden><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Svatba%20Terezy%20a%20Luk%C3%A1%C5%A1e&amp;dates=20270928/20270929&amp;location=Trojhouse%2C%20Trojanovice%2C%20Beskydy&amp;details=https%3A%2F%2Fterezalukas.cz" target="_blank" rel="noopener">Google Kalendář</a><a href="/tereza-lukas.ics">Apple / Outlook (.ics)</a></div></div></div>
 <div class="who"><p class="for" id="for" aria-live="polite" hidden></p>
-<h1 class="names serif rise"><span>Tereza</span><span class="a">&amp;</span><span class="l">Lukáš</span></h1><button class="hint" id="hint" type="button" hidden>Klepněte do prázdna, něco vykvete</button></div>
+<h1 class="names serif rise"><span class="t">Tereza</span><span class="a"><button class="amp" id="amp" type="button" aria-label="a"><i>&amp;</i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36C9 28 2 21 3 12.500C4 5 14 2 19.500 11C25 1.500 36 4 37 12C38 21 30 28 20 36Z"/></svg></button></span><span class="l">Lukáš</span></h1><button class="hint" id="hint" type="button" hidden>Klepněte do prázdna, něco vykvete</button></div>
 <p class="date serif rise" aria-label="28. září 2027"><b>28<i>.</i></b> <b>9<i>.</i></b><span class="yr">2027</span><span class="cd" id="cd" aria-hidden="true"></span></p>
 <section class="note rise" id="notify" aria-labelledby="nh" hidden>
     <h2 id="nh">To nejlepší teprve přijde.</h2>
@@ -323,13 +331,13 @@ else{$('fcd').textContent=`Zobrazí se tady zhruba dva týdny před svatbou. Do 
 { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); pocasi(); } }, { rootMargin: '600px' });
   o.observe(document.getElementById('pocasi')); }
 /* papírové konfety v barvách svatby */
-function confetti() {
+function confetti(x, y, n = 140) {
   if (calm) return;
   const c = document.createElement('canvas'); c.id = 'cf'; document.body.appendChild(c);
   const g = c.getContext('2d'), d = devicePixelRatio || 1, W = c.width = innerWidth * d, H = c.height = innerHeight * d;
   const col = ['#F48389', '#B17A9A', '#FA7507', '#AD8400', '#E9C9AD'];
-  const o = document.getElementById('nm').getBoundingClientRect(), ox = (o.left + 140) * d, oy = o.top * d;
-  const P = Array.from({ length: 140 }, () => { const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = (8 + Math.random() * 14) * d;
+  const o = document.getElementById('nm').getBoundingClientRect(), ox = (x ?? o.left + 140) * d, oy = (y ?? o.top) * d;
+  const P = Array.from({ length: n }, () => { const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = (8 + Math.random() * 14) * d;
     return { x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: (6 + Math.random() * 10) * d, h: (4 + Math.random() * 7) * d,
       r: Math.random() * 6, vr: (Math.random() - .5) * .3, f: Math.random() * 6, c: col[Math.random() * col.length | 0], round: Math.random() < .3 }; });
   const t0 = performance.now();
@@ -435,6 +443,14 @@ function confetti() {
     end = setTimeout(off, LEN); };
   b.addEventListener('click', () => s.classList.contains('disko') ? off() : on());
   addEventListener('resize', () => { if (s.classList.contains('disko') && Math.abs(s.clientWidth / 2 - W) > 1) off(); });
+})();
+/* pusa: „&“ se na chvilku změní v srdce a jména se k sobě nakloní */
+(() => {
+  const a = document.getElementById('amp'), h = a.closest('.names');
+  a.addEventListener('click', () => { if (h.classList.contains('kiss')) return;
+    const q = a.getBoundingClientRect(); h.classList.add('kiss');
+    confetti(q.left + q.width / 2, q.top + q.height / 2, 28);
+    setTimeout(() => h.classList.remove('kiss'), 2200); });
 })();
 </script>
 </body>
