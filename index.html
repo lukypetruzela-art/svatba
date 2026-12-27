@@ -460,14 +460,13 @@ function confetti(x, y, n = 140) {
     setTimeout(() => h.classList.remove('kiss'), 2200); });
 })();
 /* naše písnička: Ricchi e Poveri z jejich oficiálního kanálu.
-   Zkusí se spustit hned po načtení. Když to prohlížeč nedovolí, spustí se při prvním klepnutí nebo klávese.
-   Kdo ji vypne, tomu se příště sama nepustí. */
+   Zkusí se spustit hned po načtení. Když to prohlížeč nedovolí, zkouší to znovu při každém dotyku,
+   kliknutí nebo klávese kdekoli na stránce, dokud nezačne hrát. Vypnutí platí jen do dalšího načtení. */
 (() => {
   const ID = 'jrI9zLeuizE', box = document.getElementById('song'), b = document.getElementById('songb');
-  const mem = v => { try { return v === undefined ? localStorage.getItem('hudba') : localStorage.setItem('hudba', v); } catch (_) {} };
-  const EV = ['pointerup', 'touchend', 'click', 'keydown', 'scroll'];
-  let p = null, want = mem() !== '0', on = false, seen = false, away = false;
-  const go = () => { if (p && want && !on && seen) p.playVideo(); };                        // jen když je přehrávač vidět
+  const EV = ['pointerdown', 'mousedown', 'pointerup', 'touchend', 'click', 'keydown', 'scroll'];
+  let p = null, want = true, on = false, hraje = false, seen = false, away = false;
+  const go = () => { if (p && want && !hraje && seen) p.playVideo(); };                        // jen když je přehrávač vidět
   const first = e => { if (!b.contains(e.target)) go(); };
   const stop = () => EV.forEach(n => removeEventListener(n, first, true));
   const gone = () => { stop(); box.hidden = true; };
@@ -477,11 +476,11 @@ function confetti(x, y, n = 140) {
     events: {
       onReady: () => { p = y; p.setVolume(30);
         new IntersectionObserver(es => { seen = es[es.length - 1].intersectionRatio > .5; go(); }, { threshold: [0, .51, 1] }).observe(box); },
-      onStateChange: e => { on = e.data === 1 || e.data === 3; if (e.data === 1) stop();
+      onStateChange: e => { hraje = e.data === 1; on = hraje || e.data === 3; if (e.data === 1) stop();
         box.classList.toggle('on', on); b.setAttribute('aria-label', on ? 'Vypnout hudbu' : 'Zapnout hudbu'); },
       onError: gone } }); };
   EV.forEach(n => addEventListener(n, first, { capture: true, passive: true }));
-  b.addEventListener('click', () => { if (!p) return; want = !on; mem(want ? '1' : '0'); want ? p.playVideo() : p.pauseVideo(); });
+  b.addEventListener('click', () => { if (!p) return; want = !on; want ? p.playVideo() : p.pauseVideo(); });
   /* v pozadí nehraje */
   document.addEventListener('visibilitychange', () => { if (!p) return;
     if (document.hidden) { away = on; if (on) p.pauseVideo(); } else if (away) { away = false; p.playVideo(); } });
